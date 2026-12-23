@@ -1,0 +1,19 @@
+.cb-settings { max-width: 44rem; }
+.cb-settings form {
+    margin: 1.25rem 0;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid #c3c4c7;
+    border-top: 4px solid #cb202b;
+    background: #fff;
+}
+.cb-settings fieldset { min-width: 0; margin: 0; padding: 0; }
+.cb-settings legend { font-size: 1.2rem; line-height: 1.4; font-weight: 600; }
+.cb-settings .cb-note { padding: .75rem 1rem; background: #fff5de; }
+.cb-pages { max-height: 45vh; overflow-y: auto; border-block: 1px solid #c3c4c7; }
+.cb-pages label { display: flex; align-items: center; gap: .8rem; padding: .85rem .5rem; }
+.cb-pages label + label { border-top: 1px solid #e4e5e7; }
+.cb-pages label:hover, .cb-pages label:focus-within { background: #f1f6fb; }
+.cb-pages input[type="checkbox"] { flex-shrink: 0; margin: 0; }
+.cb-pages span { overflow-wrap: anywhere; }
+.cb-pages small { display: block; color: #50575e; font-size: .8rem; margin-top: .25rem; }
+.cb-settings .submit { padding: 0; margin: 1.25rem 0 0; }

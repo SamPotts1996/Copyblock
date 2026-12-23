@@ -1,0 +1,50 @@
+{
+  "$schema": "../agent/recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "go",
+  "guide": "README.md",
+  "packages": [
+    "copyblock-go-0.1.0-preview.4.zip",
+    "copyblock-host-0.1.0-preview.4.zip"
+  ],
+  "requiresHost": true,
+  "defaults": {
+    "mode": "Observe",
+    "response": "Forbidden",
+    "puzzle": "Symbols",
+    "decoy": "Notice",
+    "branding": false,
+    "collective": false,
+    "reporting": false,
+    "training": false,
+    "deploy": false
+  },
+  "requirements": [
+    "Go 1.23+ module serving net/http handlers at a public HTTPS origin. Compatible with chi v5.",
+    "ASP.NET Core 10 Runtime and a separate Copyblock Host on 127.0.0.1:7319 sharing the app's network namespace."
+  ],
+  "detect": [
+    "Find go.mod and the application server. Trace the exact routes registered via http.NewServeMux, http.Handle, chi or other net/http routers. Find any file or API routes behind the page.",
+    "Identify TLS termination and the canonical public origin. A Go module used only for static generation or command-line tools is insufficient."
+  ],
+  "steps": [
+    "Check for an existing adapter. Preserve user changes and verify both local packages against dist/SHA256SUMS.txt before extracting outside public folders.",
+    "Follow host.md. Start one private local Host in Observe. Inject the same 64-digit hexadecimal COPYBLOCK_KEY from secret storage into both processes. Leave adapters disabled until the Host is available.",
+    "Copy copyblock.go into internal/copyblock in the existing Go module. Import using the module path in go.mod. No registry download or new module is needed.",
+    "Create one gate using copyblock.New with the actual public HTTPS origin. Use NewBehindProxy only for a private listener reached exclusively by a trusted HTTPS proxy preserving Host. Never derive this setting from inbound headers.",
+    "Reserve /_copyblock/check for gate.Check at the domain root before form parsers. Wrap selected read-only handlers once in gate.Page and their dedicated file or data handlers in gate.Asset. Preserve authorisation. Exclude all selected paths and the form endpoint from shared caches.",
+    "Follow collective.md for Host options. Keep branding disabled unless the owner approves a public HTML snapshot. In Decoy mode, protect the exact brand landing and deeper page handlers, then set COPYBLOCK_BRAND_PATH and COPYBLOCK_BRAND_FILE together."
+  ],
+  "example": {
+    "language": "go",
+    "code": "gate, err := copyblock.New(\"https://studio.example\")\nif err != nil {\n    return nil, err\n}\nmux.HandleFunc(copyblock.CheckPath, gate.Check)\nmux.Handle(\"/portfolio\", gate.Page(portfolio))\nmux.Handle(\"/originals/\", gate.Asset(originals))"
+  },
+  "checks": [
+    "Where permitted, run the existing Go build and confirm a selected page opens in Observe without a puzzle while unrelated pages keep working.",
+    "Look for Host decisions on the document and its protected files. Report alternate paths, more specific registrations and CDN copies."
+  ],
+  "rollback": [
+    "Remove the check handler and restore the original routing and cache policies. Remove unused imports and the copied package if unreferenced.",
+    "Restart the app before stopping the dedicated Host."
+  ]
+}

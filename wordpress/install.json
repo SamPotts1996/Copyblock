@@ -1,0 +1,47 @@
+{
+  "$schema": "../agent/recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "wordpress",
+  "guide": "README.md",
+  "packages": [
+    "copyblock-wordpress-0.1.0.zip",
+    "copyblock-host-0.1.0-preview.4.zip"
+  ],
+  "requiresHost": true,
+  "defaults": {
+    "mode": "Observe",
+    "response": "Forbidden",
+    "puzzle": "Symbols",
+    "decoy": "Notice",
+    "branding": false,
+    "collective": false,
+    "reporting": false,
+    "training": false,
+    "deploy": false
+  },
+  "requirements": [
+    "WordPress 6.4+ single site with PHP 8.1+, cURL, pretty permalinks and HTTPS at the domain root.",
+    "ASP.NET Core 10 Runtime and a background process sharing 127.0.0.1:7319 with the app."
+  ],
+  "detect": [
+    "Find WordPress core and the project's plugin installation path. Confirm single-site hosting and available PHP extensions without reading secrets.",
+    "A theme checkout alone does not establish hosting support. Stop for PHP-only hosting without background processes."
+  ],
+  "steps": [
+    "Use collective.md for options. Set COPYBLOCK_PUZZLE and COPYBLOCK_DECOY only as requested. Default to Symbols, Forbidden and Notice. Branding is off unless the owner approves a specific public snapshot. In Decoy mode select the landing and deeper pages explicitly, then set COPYBLOCK_BRAND_PATH and COPYBLOCK_BRAND_FILE together on the local Host.",
+    "Check for existing integration and preserve local changes. Verify these packages against dist/SHA256SUMS.txt. Keep dependencies outside public folders.",
+    "Follow host.md. Prepare one private host on loopback port 7319 in Observe. Provision the shared COPYBLOCK_KEY via a local secret store. Never print or commit it.",
+    "Leave the integration disabled until the local host is available. Selected requests can return 503 even in Observe.",
+    "Stage the copyblock directory from the plugin ZIP in the existing plugin tree. Preserve any previously installed version or settings. Leave activation and database changes to the owner.",
+    "Identify one published reading page without a form. Report its name for Settings > Copyblock. Never select admin, login, contact or checkout pages.",
+    "Flag any redirect on POST /_copyblock/check. Exclude that endpoint, the page URL and its page ID aliases from page and CDN caches."
+  ],
+  "checks": [
+    "Confirm the plugin is staged and report pending activation and page selection. Do not activate it or modify a live database.",
+    "Document separate exposure through REST endpoints, feeds, search, excerpts, uploads and caches. The plugin only covers page requests that reach WordPress."
+  ],
+  "rollback": [
+    "For an inactive installation remove only the staged files added by this change.",
+    "If the owner later activates it, clear selections or deactivate before stopping the dedicated host. Restore prior cache rules. Deleting the plugin through WordPress removes saved options."
+  ]
+}

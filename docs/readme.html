@@ -1,0 +1,99 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1"><title>Copyblock | README</title>
+    <link rel="icon" href="mark.svg"><style>
+    :root{color-scheme:light dark;--bg:#fff;--ink:#1f2328;--line:#d1d9e0;--code:#f6f8fa;--link:#0969da}
+    @media(prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#f0f6fc;--line:#3d444d;--code:#151b23;--link:#6cb6ff}}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:910px;margin:28px auto;border:1px solid var(--line);border-radius:8px}
+    nav{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:600;padding:16px 24px;border-bottom:1px solid var(--line)}
+    nav b{margin-right:auto}article{padding:24px clamp(18px,4vw,38px);overflow-wrap:anywhere}
+    h1,h2{font-weight:630;border-bottom:1px solid var(--line);padding-bottom:.3em;line-height:1.25;scroll-margin-top:22px}
+    h1{margin:0;font-size:2em}h1 img{vertical-align:middle;margin-right:3px}h2{font-size:1.5em;margin-top:1.3em}
+    a{color:var(--link);text-decoration:underline;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+    code{font:85%/1.5 ui-monospace,Consolas,monospace}pre,:not(pre)>code{background:var(--code);border-radius:6px}
+    :not(pre)>code{padding:.18em .35em}pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+    ol{padding-left:1.8em}li+li{margin-top:6px}table{border-collapse:collapse;width:100%}
+    th,td{text-align:left;border:1px solid var(--line);padding:8px 13px;vertical-align:top}tr:nth-child(2n){background:var(--code)}
+    @media(max-width:660px){main{margin:0;border:0}th,td{font-size:14px;padding:8px}nav{padding:14px 18px}}
+    </style></head><body><main><nav><b>README.md</b><a href="index.html">Guides</a><a href="../dist/install.html">Install with AI</a></nav>
+    <article><h1 align="center"><img src="mark.svg" width="46" alt=""> <a href="https://copyblock.co.uk/">Copyblock</a></h1>
+<p align="center"><strong>Block known AI crawlers before your server sends them your work.</strong></p>
+<p align="center">
+  <a href="#choose-your-stack">Find your stack</a> ·
+  <a href="#install-with-ai">Install with AI</a> ·
+  <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.4">Downloads</a> ·
+  <a href="#try-the-demo">Try the demo</a> ·
+  <a href="index.html">All docs</a>
+</p>
+<p>Pick a page and the files it uses. In Enforce mode, visitors solve a short puzzle and known crawlers get <strong>403 Forbidden</strong> by default.</p>
+<p>Choose from <a href="collective.html">eight puzzles and five standard decoy pages</a>. You can also give AI assistants an approved introduction to your brand while serving a decoy on deeper protected pages.</p>
+<h2 id="choose-your-stack">Choose your stack</h2>
+<p>Pick the server that delivers your pages. Each guide covers setup, what visitors see and how to undo the change.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Jump to a guide</th>
+<th>Agent recipe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>.NET</strong></td>
+<td><a href="dotnet.html">ASP.NET Core and Blazor</a></td>
+<td><a href="dotnet.html#recipe">JSON</a></td>
+</tr>
+<tr>
+<td><strong>Node.js</strong></td>
+<td><a href="react.html">Express and React</a></td>
+<td><a href="react.html#recipe">JSON</a></td>
+</tr>
+<tr>
+<td><strong>PHP</strong></td>
+<td><a href="wordpress.html">WordPress plugin</a></td>
+<td><a href="wordpress.html#recipe">JSON</a></td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><a href="python.html#flask">Flask</a> · <a href="python.html#django">Django</a> · <a href="python.html#fastapi">FastAPI</a> · <a href="python.html#starlette">Starlette</a></td>
+<td><a href="python.html#recipe">JSON</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong></td>
+<td><a href="go.html#nethttp">net/http</a> · <a href="go.html#chi">chi</a></td>
+<td><a href="go.html#recipe">JSON</a></td>
+</tr>
+<tr>
+<td><strong>Ruby</strong></td>
+<td><a href="ruby.html#rails">Rails</a> · <a href="ruby.html#sinatra">Sinatra</a> · <a href="ruby.html">Rack</a></td>
+<td><a href="ruby.html#recipe">JSON</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong></td>
+<td><a href="rust.html">Axum</a></td>
+<td><a href="rust.html#recipe">JSON</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hosting.</strong> ASP.NET Core runs the check in your app. The six other integrations call <a href="host.html">Copyblock Host</a> on the same server, which requires the ASP.NET Core 10 runtime. Static hosting alone cannot run Copyblock.</p>
+<p><a href="https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-preview-0.1.0-preview.4.zip">Download the full preview</a> for the packages, offline installer and interactive guides. Extract it, then open <code>docs/index.html</code> to try the puzzles and decoys. The GitHub source checkout contains the build scripts. <a href="quickstart.html#build-from-source">Build from source</a>.</p>
+<h2 id="install-with-ai">Install with AI</h2>
+<p>Paste this into a coding agent with access to your website project.</p>
+<pre><code class="language-text">Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md
+</code></pre>
+<p>Your agent picks the matching integration and starts in <strong>Observe</strong>. You can see what would be blocked before you turn on the CAPTCHA. The agent leaves deployment to you.</p>
+<p>If the agent can’t open GitHub, attach the <a href="https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-ai-0.1.0-preview.4.zip">AI kit</a> and ask it to follow <code>INSTALL.md</code>.</p>
+<p><a href="agents.html">Read the instructions</a> · <a href="../agent/release.json">Inspect the release manifest</a> · <a href="../agent/recipe.schema.json">View the JSON format</a></p>
+<h2 id="try-the-demo">Try the demo</h2>
+<p>With the .NET 10 SDK and a <a href="dotnet.html">trusted local HTTPS certificate</a>, run the sample from this folder.</p>
+<pre><code class="language-sh">dotnet run --project dotnet/Sample -- --urls https://localhost:7291 --mode Enforce
+</code></pre>
+<p>Open <a href="https://localhost:7291/portfolio">the portfolio</a> and match the symbol to see the artwork. Open <a href="https://localhost:7291/originals/tide.svg">the image directly</a> in a fresh session. You should get a 403.</p>
+<h2 id="before-going-live">Before going live</h2>
+<ul>
+<li><strong>Check other routes.</strong> A public API, cache or asset URL can still serve the same work. <a href="operations.html">Test your rollout</a>.</li>
+<li><strong>Keep private files behind sign-in.</strong> A crawler can disguise itself or solve a puzzle. Anyone who sees a page can save it.</li>
+<li><strong>Choose whether to get updates.</strong> The <a href="collective.html">Copyblock Collective</a> is off by default. Its planned rule updates require no visitor reports or website code.</li>
+</ul>
+<p><strong>Developer preview.</strong> Try your integration on staging before enabling enforcement on a live site.</p>
+</article></main></body></html>

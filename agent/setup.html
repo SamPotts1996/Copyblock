@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install with AI | Copyblock</title>
+<style>
+@font-face{font-family:Manrope;src:url(data:font/woff2;base64,{{SANS}}) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Display;src:url(data:font/woff2;base64,{{SERIF}}) format("woff2");font-display:swap}
+@font-face{font-family:Display;src:url(data:font/woff2;base64,{{ITALIC}}) format("woff2");font-style:italic;font-display:swap}
+:root{--ink:#191819;--red:#bf1421;--paper:#fcfaf6;--cream:#fff4dc;--line:#19181940;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:550 16px/1.55 Manrope,system-ui,sans-serif;margin:0}
+header,main,footer{width:min(88%,1190px);margin:auto}
+header,footer,.brand,.bar,.row,.button,.caption,.tabs{display:flex;align-items:center}
+header,footer,.bar,.caption{justify-content:space-between;gap:16px}
+header{padding:24px 0;border-bottom:1.5px solid var(--ink)}
+.brand{font-size:26px;letter-spacing:-.06em;font-weight:850;line-height:1}
+.brand svg{width:47px;height:39px;margin-right:8px}.brand b{color:#e91d29}
+.small,.number,.bar,.type{font:800 12px/1.4 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.11em}
+main{display:grid;grid-template-columns:1fr minmax(400px,.9fr);align-items:start;gap:clamp(42px,7vw,116px);padding:clamp(48px,8vh,112px) 0}
+h1,h2,p{margin:0}
+h1,h2{font:400 clamp(62px,7.8vw,115px)/.96 Display,Georgia,serif;letter-spacing:-.056em}
+em,.number{color:var(--red)}
+.intro{font-size:clamp(18px,1.5vw,22px);line-height:1.56;letter-spacing:-.02em;margin:24px 0 31px;max-width:43ch}
+ol{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+li{display:flex;gap:19px;padding:15px 0;border-bottom:1px solid var(--line)}
+.number{font-variant-numeric:tabular-nums;padding-top:4px}
+section{background:var(--cream);border:2px solid var(--ink);border-radius:8px;box-shadow:7px 7px #e91d29;padding:clamp(23px,3vw,39px);min-width:0}
+.bar{padding-bottom:19px;border-bottom:1px solid var(--line)}
+.type{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:0;text-transform:none}
+h2{font-size:clamp(35px,3.5vw,50px);margin:25px 0 19px;line-height:1.04}
+.explain{font-size:15px;line-height:1.5;margin:-6px 0 20px}
+a,button,input,textarea,select{font:inherit;color:inherit;touch-action:manipulation}
+textarea,input,button,select{appearance:none;-webkit-appearance:none}
+a,button{text-decoration:none;cursor:pointer;font-size:15px;font-weight:800;border:none;padding:0;background:none}
+.button{width:100%;justify-content:center;gap:10px;border-radius:34px;background:var(--ink);color:white;min-height:54px}
+.button:enabled:hover,a.button:hover{background:var(--red)}
+.button:disabled{opacity:.55;cursor:default}
+.button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.caption{font-weight:800;font-size:14px;margin:27px 0 9px}
+.caption span{font-weight:600;font-size:13px;color:#655c50}
+input,textarea,select{background:#fffdf8;display:block;border:1px solid #9b9284;border-radius:7px;width:100%;padding:11px 14px;font:15px/1.5 Consolas,ui-monospace,monospace}
+.picker{position:relative}
+.picker select{font:650 16px/1.5 Manrope,sans-serif;cursor:pointer;padding-right:42px;background-image:none}
+.picker svg{position:absolute;top:50%;right:15px;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.caption[for=puzzle],#decoy-settings .caption{margin-top:17px}
+#decoy-settings .optin{font-size:15px;margin-top:10px}
+.note{font-size:14px;color:#514c47;line-height:1.5;margin-top:8px}
+#branding-info{margin:0 0 8px 33px}
+fieldset{border:0;padding:0;margin:17px 0 0;min-width:0}
+legend{font-weight:800;font-size:14px;padding:0;margin-bottom:9px}
+.responses{display:flex;gap:8px}
+.choice,.optin{position:relative;cursor:pointer;touch-action:manipulation}
+.choice{flex:1}
+.choice input,.optin input{position:absolute;opacity:0;width:1px;height:1px;padding:0;margin:0}
+.choice span{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #9b9284;background:#fffdf8;border-radius:7px;min-height:44px;font-size:14px;font-weight:800;padding:4px 6px}
+.choice input:checked+span{background:var(--ink);border-color:var(--ink);color:white}
+.choice input:focus-visible+span,.optin input:focus-visible+svg{outline:3px solid var(--red);outline-offset:3px}
+.collective{margin-top:20px}
+.optin{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:800;font-size:17px}
+.optin svg{flex:none;border:2px solid var(--ink);width:22px;height:22px;border-radius:5px;fill:none;stroke:transparent;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.optin input:checked+svg{background:var(--ink);stroke:white}
+.collective p{margin-left:33px;color:#514c47;font-size:14px;max-width:54ch}
+@media(forced-colors:active){.choice input:checked+span,.optin input:checked+svg{outline:2px solid Highlight;outline-offset:-4px}.optin input:checked+svg{stroke:CanvasText}}
+input{font-size:16px}input:invalid{border-color:var(--red)}
+.tabs{gap:25px;border-bottom:1px solid var(--line);margin:16px 0 12px}
+.tabs button{border-bottom:3px solid transparent;padding:9px 0;color:#655c50;font-size:14px}
+.tabs button[aria-pressed=true]{border-color:var(--red);color:var(--ink)}
+details{margin:0 0 16px}
+summary{display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-size:14px;font-weight:750;cursor:pointer;list-style:none;appearance:none;-webkit-appearance:none}
+summary::-webkit-details-marker{display:none}summary::marker{content:""}
+summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+details[open] summary svg{transform:rotate(45deg)}
+textarea{resize:vertical;font-size:14px;height:170px;overflow-wrap:anywhere}
+#hint{font-size:13px;color:#5e5143;margin-top:12px;line-height:1.48}
+#hint.error{color:var(--red)}
+footer{font-size:13px;border-top:1px solid var(--line);padding:22px 0 30px;color:#59544c}
+footer p:last-child{text-align:right}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}::selection{background:var(--red);color:white}
+@media(max-width:895px){header,main,footer{max-width:610px}main{display:block;padding:36px 0}h1 br{display:none}ol{margin-bottom:34px}.intro{margin:19px 0 24px}h1{font-size:clamp(48px,10vw,75px)}footer{display:block}footer p:last-child{text-align:left;margin-top:9px}section{box-shadow:5px 5px #e91d29}.small{font-size:10px;text-align:right}.brand{font-size:22px}.brand svg{width:35px}li{padding:11px 0}header{padding:15px 0}}
+</style>
+</head>
+<body>
+<header><div class="brand">{{MARK}}Copyblock<b>.</b></div><span class="small">Developer preview &nbsp; / &nbsp; 0.1</span></header>
+<main>
+<div>
+<h1>Install <br>with <em>AI.</em></h1>
+<p class="intro">Choose a page to protect and a puzzle for visitors. Your agent finds the right setup for your site and shows you the changes.</p>
+<ol>
+<li><span class="number">01</span><span>Download the ZIP.</span></li>
+<li><span class="number">02</span><span>Open your website project and attach the ZIP to your coding agent.</span></li>
+<li><span class="number">03</span><span>Copy the prompt and paste it into the chat.</span></li>
+</ol>
+<div class="collective">
+<label class="optin"><input type="checkbox" id="collective" aria-describedby="collective-info"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg>Get Collective updates</label>
+<p id="collective-info">Receive signed detection rules when the Copyblock Collective opens. Your code and visitor data stay on your server. The planned CAPTCHA study is a separate choice.</p>
+</div>
+</div>
+<section aria-labelledby="title">
+<div class="bar">Setup kit <span class="type">ZIP &nbsp; / &nbsp; {{SIZE}} KB</span></div>
+<h2 id="title">Start in <em>Observe.</em></h2>
+<p class="explain">See what would be blocked before visitors see a CAPTCHA.</p>
+<a class="button" download="{{KIT}}" href="data:application/zip;base64,{{DATA}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download ZIP</a>
+<label class="caption" for="route">Page to protect <span>Optional</span></label>
+<input id="route" placeholder="/portfolio" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="150" autocapitalize="off" aria-describedby="hint">
+<label class="caption" for="puzzle">Visitor puzzle</label>
+<div class="picker">
+<select id="puzzle">
+<option value="Symbols">Match the symbol</option>
+<option value="Count">Count the shapes</option>
+<option value="Sum">Add two numbers</option>
+<option value="Sequence">Complete a sequence</option>
+<option value="OddOneOut">Find the odd one out</option>
+<option value="Direction">Match the direction</option>
+<option value="Largest">Pick the largest</option>
+<option value="Mirror">Find the mirror image</option>
+</select>
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+</div>
+<fieldset>
+<legend>What should known crawlers get in Enforce mode?</legend>
+<div class="responses">
+<label class="choice"><input type="radio" name="response" id="forbidden" checked><span>Block (403)</span></label>
+<label class="choice"><input type="radio" name="response" id="decoy"><span>Decoy page</span></label>
+</div>
+</fieldset>
+<div id="decoy-settings" hidden>
+<label class="caption" for="template">Decoy page</label>
+<div class="picker">
+<select id="template" disabled>
+<option value="Notice">Plain notice</option>
+<option value="Studio">Design studio</option>
+<option value="Journal">Journal entry</option>
+<option value="Catalogue">Product catalogue</option>
+<option value="Coast">Coastal print</option>
+<option value="Unstable">Unstable · Horse dating</option>
+</select>
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+</div>
+<label class="optin"><input type="checkbox" id="branding" aria-describedby="branding-info" aria-controls="brand-settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg>Show my branding first</label>
+<p class="note" id="branding-info">Let known crawlers read one approved introduction. Other protected pages show the decoy. Protected files stay blocked.</p>
+<div id="brand-settings" hidden>
+<label class="caption" for="brand-path">Exact branding page path</label>
+<input id="brand-path" value="/" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="150" autocapitalize="off" aria-describedby="brand-note hint" required disabled>
+<p class="note" id="brand-note">This path will also be protected. Your agent must get your approval for a standalone public HTML file stored outside the web root before enabling the preview.</p>
+</div>
+</div>
+<div class="tabs" role="group" aria-label="Choose a format"><button type="button" aria-pressed="true" id="chat">Agent prompt</button><button type="button" aria-pressed="false" id="cli">Codex CLI</button></div>
+<details id="preview">
+<summary><span id="inspect">Review prompt</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+<textarea aria-label="Installation instruction" id="text" readonly spellcheck="false"></textarea>
+</details>
+<button class="button" id="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span aria-live="polite">Copy prompt</span></button>
+<p id="hint" role="status"></p>
+<noscript>Download the kit and ask your coding agent to follow INSTALL.md inside the ZIP.</noscript>
+</section>
+</main>
+<footer><p><strong>ASP.NET Core</strong> runs in your app. Express, WordPress, Python, Go, Ruby and Rust use Copyblock Host on the same server.</p><p>This page works offline. It never reads your website.</p></footer>
+<script>
+const get = id => document.getElementById(id);
+const route = get("route"), output = get("text"), hint = get("hint"), copy = get("copy");
+const brandPath = get("brand-path"), branding = get("branding"), template = get("template");
+const label = copy.querySelector("span");
+let terminal = false, timer;
+function localPath(value){
+    return /^\/[A-Za-z0-9_./-]*$/.test(value) && !value.includes("//") &&
+        !/^\/_copyblock/i.test(value) && !value.split("/").some(part=>part==="." || part==="..");
+}
+function render(){
+    clearTimeout(timer);
+    const decoy = get("decoy").checked, showBrand = decoy && branding.checked;
+    get("decoy-settings").hidden = template.disabled = branding.disabled = !decoy;
+    get("brand-settings").hidden = brandPath.disabled = !showBrand;
+    const path = route.value.trim();
+    const landing = brandPath.value.trim();
+    const validPage = !path || localPath(path);
+    const samePage = showBrand && path && path.replace(/\/$/,"").toLowerCase() === landing.replace(/\/$/,"").toLowerCase();
+    const validBrand = !showBrand || (localPath(landing) && !samePage);
+    const valid = validPage && validBrand;
+    route.setCustomValidity(validPage ? "" : "Enter a local path such as /portfolio.");
+    brandPath.setCustomValidity(validBrand ? "" : "Enter a local branding path such as / or /about.");
+    copy.disabled = !valid;
+    hint.classList.toggle("error",!valid);
+    hint.textContent = !validPage ? "Use a local page path like /portfolio, without a domain or query." :
+        samePage ? "Choose a different landing page from the page that should show a decoy." :
+        !validBrand ? "Enter the exact branding path, for example / or /about." :
+        terminal ? "Put the ZIP in the workspace outside the public web folder. Run the command from the Git root with Codex signed in." :
+        path ? "Review the settings in the prompt before handing it to your agent." : "Leave the page blank to let your agent choose.";
+    get("chat").setAttribute("aria-pressed", String(!terminal));
+    get("cli").setAttribute("aria-pressed", String(terminal));
+    label.textContent = terminal ? "Copy command" : "Copy prompt";
+    get("inspect").textContent = terminal ? "Review command" : "Review prompt";
+    if (!valid){ output.value = ""; return; }
+    const scope = path ? "Use "+path+" as the protected page." : "Choose one public reading page.";
+    const settings = ["COPYBLOCK_PUZZLE="+get("puzzle").value, "COPYBLOCK_RESPONSE="+(decoy ? "Decoy" : "Forbidden")];
+    if (decoy) settings.push("COPYBLOCK_DECOY="+template.value);
+    const brand = showBrand
+        ? "Request my approval of a standalone, public branding HTML file outside the web root. Never export a website, source code or session data. Only after approval, protect the exact landing path "+landing+" and set COPYBLOCK_BRAND_PATH="+landing+" and COPYBLOCK_BRAND_FILE to the approved absolute file path. In Enforce, show that file to known crawlers only at that exact path. Serve the decoy on other selected pages and deny protected files. If approval is missing, leave this feature off."
+        : "Leave branding previews off for new installs.";
+    const updates = get("collective").checked
+        ? "Opt in to signed updates only once the feed is open and a trusted key and cache are configured. Until then keep updates off."
+        : "Leave Collective updates off for new installs.";
+    const instructions = [
+        "Install Copyblock from {{KIT}} in Observe mode. "+scope,
+        "Before extracting, check that the ZIP SHA-256 is {{HASH}}.",
+        "Follow copyblock-ai/INSTALL.md. Set "+settings.join(", ")+" for later enforcement. "+brand+" "+updates,
+        "Ask before replacing existing settings. Keep reporting and training off. Show the changes and rollback. Do not deploy."
+    ];
+    output.value = terminal ? 'codex exec --sandbox workspace-write "' + instructions.join(" ") + '"' : instructions.join("\n\n");
+}
+get("chat").onclick = () => { terminal=false;render(); };
+get("cli").onclick = () => { terminal=true;render(); };
+for (const path of [route,brandPath]) path.addEventListener("input",render);
+for (const option of ["forbidden","decoy","collective","puzzle","template","branding"]) get(option).addEventListener("change",render);
+copy.addEventListener("click",async()=>{
+    clearTimeout(timer);
+    try { await navigator.clipboard.writeText(output.value);label.textContent="Copied"; }
+    catch { get("preview").open=true;output.focus();output.select();label.textContent="Selected. Copy the text."; }
+    timer=setTimeout(render,2800);
+});
+render();
+</script>
+</body></html>

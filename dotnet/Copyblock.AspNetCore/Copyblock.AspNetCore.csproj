@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Observe or challenge reads of selected ASP.NET Core pages and assets.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="../Shared/DetectionRelease.cs" Link="DetectionRelease.cs" />
+    <ProjectReference Include="../Copyblock.Captcha/Copyblock.Captcha.csproj" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

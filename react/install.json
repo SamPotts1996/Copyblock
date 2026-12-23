@@ -1,0 +1,52 @@
+{
+  "$schema": "../agent/recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "react",
+  "guide": "README.md",
+  "packages": [
+    "copyblock-react-0.1.0-preview.4.tgz",
+    "copyblock-host-0.1.0-preview.4.zip"
+  ],
+  "requiresHost": true,
+  "defaults": {
+    "mode": "Observe",
+    "response": "Forbidden",
+    "puzzle": "Symbols",
+    "decoy": "Notice",
+    "branding": false,
+    "collective": false,
+    "reporting": false,
+    "training": false,
+    "deploy": false
+  },
+  "requirements": [
+    "React served by Express 5 on Node 22+ over HTTPS at the domain root.",
+    "ASP.NET Core 10 Runtime and a background process sharing 127.0.0.1:7319 with the app."
+  ],
+  "detect": [
+    "Trace package.json, the lockfile and the actual Express entry point that serves both the document and its data.",
+    "Stop for static-only hosting or a framework without an Express 5 server. A React dependency alone is insufficient."
+  ],
+  "steps": [
+    "Use collective.md for options. Set COPYBLOCK_PUZZLE and COPYBLOCK_DECOY only as requested. Default to Symbols, Forbidden and Notice. Branding is off unless the owner approves a specific public snapshot. In Decoy mode select the landing and deeper pages explicitly, then set COPYBLOCK_BRAND_PATH and COPYBLOCK_BRAND_FILE together on the local Host.",
+    "Check for existing integration and preserve local changes. Verify these packages against dist/SHA256SUMS.txt. Keep dependencies outside public folders.",
+    "Choose one read-only page. Keep existing authorisation and exclude that page, its protected data and POST /_copyblock/check from shared caches.",
+    "Follow host.md. Prepare one private host on loopback port 7319 in Observe. Provision the shared COPYBLOCK_KEY via a local secret store. Never print or commit it.",
+    "Leave the integration disabled until the local host is available. Selected requests can return 503 even in Observe.",
+    "Install the local tgz in the server package using the project's package manager. Keep the key outside all VITE_* variables and browser code.",
+    "Register gate.check before body parsers. Put gate.page and gate.asset ahead of the existing page and data handlers, caches and public catch-alls.",
+    "Replace the sample paths and handler names with existing routes. Use a document link for page entry and keep protected data out of public bundles."
+  ],
+  "example": {
+    "language": "javascript",
+    "code": "import { createCopyblock } from \"@copyblock/react\";\nconst gate = createCopyblock();\napp.post(\"/_copyblock/check\", gate.check);\napp.all(\"/portfolio\", gate.page, servePortfolio);\napp.all(\"/api/portfolio\", gate.asset, readPortfolio);"
+  },
+  "checks": [
+    "Where permitted, confirm the selected page loads without a CAPTCHA in Observe and an unrelated public page remains unchanged.",
+    "Confirm Observe decisions for the document and its data route. Flag alternate API paths, direct files, public HTML and service-worker caches."
+  ],
+  "rollback": [
+    "Remove the added gate handlers, import and initialisation. Preserve the original Express routes and their ordering.",
+    "Remove the unused dependency and restore prior cache rules. Restart Node before stopping the dedicated local host."
+  ]
+}

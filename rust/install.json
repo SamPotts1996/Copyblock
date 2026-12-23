@@ -1,0 +1,52 @@
+{
+  "$schema": "../agent/recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "rust",
+  "guide": "README.md",
+  "packages": [
+    "copyblock-axum-0.1.0-preview.4.zip",
+    "copyblock-host-0.1.0-preview.4.zip"
+  ],
+  "requiresHost": true,
+  "defaults": {
+    "mode": "Observe",
+    "response": "Forbidden",
+    "puzzle": "Symbols",
+    "decoy": "Notice",
+    "branding": false,
+    "collective": false,
+    "reporting": false,
+    "training": false,
+    "deploy": false
+  },
+  "requirements": [
+    "Stable Rust, Axum 0.8 and Tokio with HTTPS at the domain root.",
+    "ASP.NET Core 10 Runtime and a background process sharing 127.0.0.1:7319 with the app."
+  ],
+  "detect": [
+    "Find the server crate and resolve Axum's version from Cargo.toml, workspace dependencies and the lockfile.",
+    "Locate the root Router, route construction order, application state and existing page and data handlers."
+  ],
+  "steps": [
+    "Use collective.md for options. Set COPYBLOCK_PUZZLE and COPYBLOCK_DECOY only as requested. Default to Symbols, Forbidden and Notice. Branding is off unless the owner approves a specific public snapshot. In Decoy mode select the landing and deeper pages explicitly, then set COPYBLOCK_BRAND_PATH and COPYBLOCK_BRAND_FILE together on the local Host.",
+    "Check for existing integration and preserve local changes. Verify these packages against dist/SHA256SUMS.txt. Keep dependencies outside public folders.",
+    "Choose one read-only page. Keep existing authorisation and exclude that page, its protected data and POST /_copyblock/check from shared caches.",
+    "Follow host.md. Prepare one private host on loopback port 7319 in Observe. Provision the shared COPYBLOCK_KEY via a local secret store. Never print or commit it.",
+    "Leave the integration disabled until the local host is available. Selected requests can return 503 even in Observe.",
+    "Extract the bundled crate into a stable private dependency folder. Reference copyblock-axum with a relative path from the server crate's Cargo.toml.",
+    "Use Copyblock::from_env(). Wrap the completed nonempty page router with protect exactly once at the root. It registers POST /_copyblock/check.",
+    "Use assets only for a nonempty router of dedicated data or file routes. Preserve state and existing public handlers. Adapt the example to the app's router names."
+  ],
+  "example": {
+    "language": "rust",
+    "code": "use copyblock_axum::Copyblock;\nlet gate = Copyblock::from_env()?;\nlet app = public.merge(gate.protect(pages)).merge(gate.assets(files));"
+  },
+  "checks": [
+    "Where permitted, confirm the selected page loads without a CAPTCHA in Observe and an unrelated public page remains unchanged.",
+    "Confirm selected GET and HEAD routes were registered before wrapping. Check for fallbacks, later routes and other methods that could serve the same content."
+  ],
+  "rollback": [
+    "Merge the original routers directly. Remove the gate constructor, import and unused dependency while preserving existing state.",
+    "Restore prior cache rules. Restart the app before stopping the dedicated local host."
+  ]
+}

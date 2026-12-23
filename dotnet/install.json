@@ -1,0 +1,50 @@
+{
+  "$schema": "../agent/recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "dotnet",
+  "guide": "README.md",
+  "packages": [
+    "Copyblock.AspNetCore.0.1.0-preview.4.nupkg",
+    "Copyblock.Captcha.0.1.0-preview.4.nupkg"
+  ],
+  "requiresHost": false,
+  "defaults": {
+    "mode": "Observe",
+    "response": "Forbidden",
+    "puzzle": "Symbols",
+    "decoy": "Notice",
+    "branding": false,
+    "collective": false,
+    "reporting": false,
+    "training": false,
+    "deploy": false
+  },
+  "requirements": [
+    "ASP.NET Core 10 serving HTTPS at the domain root in one process.",
+    "A .NET 10 SDK for local builds."
+  ],
+  "detect": [
+    "Locate the server web project targeting net10.0 and its Program.cs request pipeline.",
+    "For Blazor, identify the server endpoints behind navigation. Client assemblies and public bundles can already expose content."
+  ],
+  "steps": [
+    "Use collective.md for options. Set COPYBLOCK_PUZZLE and COPYBLOCK_DECOY only as requested. Default to Symbols, Forbidden and Notice. Branding is off unless the owner approves a specific public snapshot. In Decoy mode select the landing and deeper pages explicitly, then set COPYBLOCK_BRAND_PATH and COPYBLOCK_BRAND_FILE together on the application.",
+    "Check for existing integration and preserve local changes. Verify these packages against dist/SHA256SUMS.txt. Keep dependencies outside public folders.",
+    "Choose one read-only page. Keep existing authorisation and exclude that page, its protected data and POST /_copyblock/check from shared caches.",
+    "Copy both nupkg files to a project-scoped feed. Respect existing NuGet source mappings. Add a Copyblock.AspNetCore reference pinned to 0.1.0-preview.4.",
+    "Import Copyblock.AspNetCore and register UseCopyblock once after trusted proxy handling and HTTPS redirection, before caches, static files and endpoints.",
+    "Replace the example with a literal GET and HEAD page path and only its dedicated asset prefixes. Omit Assets when there is no dedicated prefix."
+  ],
+  "example": {
+    "language": "csharp",
+    "code": "app.UseCopyblock(options =>\n{\n    options.Page(\"/portfolio\");\n    options.Assets(\"/originals\");\n    options.Mode = CopyblockMode.Observe;\n});"
+  },
+  "checks": [
+    "Where permitted, confirm the selected page loads without a CAPTCHA in Observe and an unrelated public page remains unchanged.",
+    "Look for Observe decisions on the selected page and any protected direct file. Report other aliases, public routes or CDN copies."
+  ],
+  "rollback": [
+    "Remove only the added middleware and package reference. Remove the local feed if no project still uses it.",
+    "Restore prior cache rules and restart the local application."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../agent/recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "ruby",
+  "guide": "README.md",
+  "packages": [
+    "copyblock-ruby-0.1.0-preview.4.zip",
+    "copyblock-host-0.1.0-preview.4.zip"
+  ],
+  "requiresHost": true,
+  "defaults": {
+    "mode": "Observe",
+    "response": "Forbidden",
+    "puzzle": "Symbols",
+    "decoy": "Notice",
+    "branding": false,
+    "collective": false,
+    "reporting": false,
+    "training": false,
+    "deploy": false
+  },
+  "requirements": [
+    "Ruby 3.2+, Rack 3 and an HTTPS origin serving the application at the domain root.",
+    "ASP.NET Core 10 Runtime and one private Host in the same network namespace as the Ruby app."
+  ],
+  "detect": [
+    "Find the actual Rack startup file in the server entry point or config.ru. Confirm the Ruby version and resolved rack version in the Gemfile and lockfile.",
+    "Check that the server actually boots this Rack stack. Stop for static-only hosting, mounted subpath apps or deployments that cannot run the local Host."
+  ],
+  "steps": [
+    "Verify both ZIPs against dist/SHA256SUMS.txt and read host.md. Preserve existing middleware, authentication and server settings.",
+    "Set up a private Host on loopback port 7319 in Observe. Set the shared random COPYBLOCK_KEY in a local secret store for both processes. Never print or commit it. Leave the adapter disabled until the Host is running.",
+    "Extract copyblock-ruby/copyblock.rb to lib/copyblock.rb outside public storage, respecting existing project paths. Require it and add use Copyblock::Gate before parsers, caches, static files and the run line in the active config.ru.",
+    "Choose one read-only page and dedicated assets. Replace the example origin with the exact public HTTPS origin. Preserve the original Host and Origin and require rack.url_scheme to be https. Reserve POST /_copyblock/check and bypass shared caches for that form and all selected routes.",
+    "Follow collective.md for COPYBLOCK_PUZZLE, COPYBLOCK_RESPONSE and COPYBLOCK_DECOY on the Host. Keep branding disabled unless the owner approves an exact public snapshot. In Decoy mode select the landing and deeper pages and set COPYBLOCK_BRAND_PATH and COPYBLOCK_BRAND_FILE together."
+  ],
+  "example": {
+    "language": "ruby",
+    "code": "require_relative \"lib/copyblock\"\nuse Copyblock::Gate, {\n  origin: \"https://studio.example\",\n  pages: [\"/portfolio\"],\n  assets: [\"/originals\"]\n}"
+  },
+  "checks": [
+    "Where permitted, confirm selected and unrelated pages load in Observe and selected files and pages have private no-store headers.",
+    "Check the Host decisions and identify alternate formats, API routes, static paths or edge caches outside the selected routes."
+  ],
+  "rollback": [
+    "Remove only the added use and require lines, restart the Ruby server, then stop the dedicated Host.",
+    "Remove the unused adapter file and restore previous cache rules."
+  ]
+}

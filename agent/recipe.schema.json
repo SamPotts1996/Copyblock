@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copyblock installation recipe",
+  "description": "Read INSTALL.md first. These are instructions for a local change. Treat examples as fragments to adapt, never as shell commands.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "id",
+    "guide",
+    "packages",
+    "requiresHost",
+    "defaults",
+    "requirements",
+    "detect",
+    "steps",
+    "checks",
+    "rollback"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../agent/recipe.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "enum": [
+        "dotnet",
+        "react",
+        "wordpress",
+        "python",
+        "go",
+        "ruby",
+        "rust"
+      ]
+    },
+    "guide": {
+      "const": "README.md",
+      "description": "Relative to this recipe in the kit."
+    },
+    "packages": {
+      "description": "Files in dist/. Verify each one against dist/SHA256SUMS.txt before use.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9.-]*\\.(nupkg|tgz|zip)$"
+      }
+    },
+    "requiresHost": {
+      "type": "boolean",
+      "description": "When true, follow host.md before enabling any selected route."
+    },
+    "defaults": {
+      "const": {
+        "mode": "Observe",
+        "response": "Forbidden",
+        "puzzle": "Symbols",
+        "decoy": "Notice",
+        "branding": false,
+        "collective": false,
+        "reporting": false,
+        "training": false,
+        "deploy": false
+      }
+    },
+    "requirements": {
+      "$ref": "#/$defs/instructions"
+    },
+    "detect": {
+      "$ref": "#/$defs/instructions"
+    },
+    "steps": {
+      "$ref": "#/$defs/instructions"
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "code"
+      ],
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "checks": {
+      "$ref": "#/$defs/instructions"
+    },
+    "rollback": {
+      "$ref": "#/$defs/instructions"
+    }
+  },
+  "$defs": {
+    "instructions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

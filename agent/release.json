@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-preview.4",
+  "instructions": "https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md",
+  "kit": {
+    "url": "https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-ai-0.1.0-preview.4.zip",
+    "sha256": "2a70e3cb359452095bbd1556c114a4ecd891c030ac3c0dcd4e30484a1fe704d0",
+    "bytes": 209291,
+    "root": "copyblock-ai/"
+  },
+  "pathsRelativeTo": "kit.root",
+  "start": "INSTALL.md",
+  "schema": "agent/recipe.schema.json",
+  "checksums": "dist/SHA256SUMS.txt",
+  "adapters": {
+    "dotnet": {
+      "recipe": "dotnet/install.json",
+      "guide": "dotnet/README.md",
+      "requiresHost": false
+    },
+    "react": {
+      "recipe": "react/install.json",
+      "guide": "react/README.md",
+      "requiresHost": true
+    },
+    "wordpress": {
+      "recipe": "wordpress/install.json",
+      "guide": "wordpress/README.md",
+      "requiresHost": true
+    },
+    "python": {
+      "recipe": "python/install.json",
+      "guide": "python/README.md",
+      "requiresHost": true
+    },
+    "go": {
+      "recipe": "go/install.json",
+      "guide": "go/README.md",
+      "requiresHost": true
+    },
+    "ruby": {
+      "recipe": "ruby/install.json",
+      "guide": "ruby/README.md",
+      "requiresHost": true
+    },
+    "rust": {
+      "recipe": "rust/install.json",
+      "guide": "rust/README.md",
+      "requiresHost": true
+    }
+  }
+}

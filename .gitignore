@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/target/
+dist/
+.env*
+*.user
+*.local.json
+*.pubxml*
+**/__pycache__/
+*.pyc
+*.pem
+*.pfx
+*.key
+*.sqlite*
+*.log

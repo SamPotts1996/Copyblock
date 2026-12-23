@@ -1,0 +1,50 @@
+{
+  "$schema": "../agent/recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "python",
+  "guide": "README.md",
+  "packages": [
+    "copyblock-python-0.1.0-preview.4.zip",
+    "copyblock-host-0.1.0-preview.4.zip"
+  ],
+  "requiresHost": true,
+  "defaults": {
+    "mode": "Observe",
+    "response": "Forbidden",
+    "puzzle": "Symbols",
+    "decoy": "Notice",
+    "branding": false,
+    "collective": false,
+    "reporting": false,
+    "training": false,
+    "deploy": false
+  },
+  "requirements": [
+    "Python 3.10+ with WSGI or asyncio ASGI serving HTTPS at the domain root.",
+    "ASP.NET Core 10 Runtime and a dedicated local Host sharing 127.0.0.1:7319 with the application."
+  ],
+  "detect": [
+    "Inspect pyproject.toml, requirements and the actual worker command. Trace Flask or Django WSGI, Django ASGI, FastAPI or Starlette to the exported callable.",
+    "Check whether a reverse proxy, static server or CDN serves the selected page or assets before Python. Flag uncovered paths and unsupported hosts."
+  ],
+  "steps": [
+    "Read host.md and collective.md. Verify both ZIPs against dist/SHA256SUMS.txt before extracting privately. Preserve existing settings and avoid duplicate middleware.",
+    "Start the local Host in Observe with a shared COPYBLOCK_KEY from a private secret store. Never log or commit the key. Leave the wrapper disabled until the Host is available.",
+    "Copy copyblock.py from copyblock-python/ into the application import path outside public folders. Stop on a module name conflict. No pip dependency is needed.",
+    "Wrap the active WSGI or asyncio ASGI callable at the domain root using the corresponding example in python/README.md. Ensure trusted proxy handling supplies the correct scheme and host before this wrapper.",
+    "Use the actual HTTPS origin without a trailing slash. Select an existing read-only page and dedicated file or data prefixes. Reserve POST /_copyblock/check and exclude selected paths from shared caching.",
+    "Keep existing authorisation. Leave branding disabled unless the owner approves the public HTML file and exact landing path. In Decoy mode select both the landing and deeper pages, then configure the pair of branding settings on Copyblock Host."
+  ],
+  "example": {
+    "language": "python",
+    "code": "from copyblock import CopyblockASGI\napplication = CopyblockASGI(app, origin=\"https://studio.example\", pages=[\"/portfolio\"], assets=[\"/originals\"])"
+  },
+  "checks": [
+    "Where permitted, check Observe decisions for a selected page and direct file, and confirm an unrelated route remains unchanged.",
+    "Report the application entry point and uncovered aliases, media handlers, WebSockets, caches and static routes. Leave Enforce and deployment to the owner."
+  ],
+  "rollback": [
+    "Remove the wrapper and restore the original worker entry point. Restart Python workers before stopping the dedicated Host.",
+    "Remove only the newly installed module and restore previous cache rules."
+  ]
+}
