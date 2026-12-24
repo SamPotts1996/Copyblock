@@ -34,17 +34,21 @@ Run `uname -m` on the server. Choose x64 for `x86_64` or ARM64 for `aarch64`. Wi
 
 ## npm
 
-**Download the Linux Host.** Run this on the server in a private folder outside your website. The [npm helper](linux/npm/README.md) detects the processor and Linux variant, verifies the archive and leaves it ready for [installation](linux/README.md).
+Use Node.js 22 or newer. **Keep the version in each command.** The packages are published under `preview`. The default `latest` tag still points to npm’s staging placeholder.
+
+**Download the Linux Host.** Run this on the server in a private folder outside your website. [@copyblock/linux-host](https://www.npmjs.com/package/@copyblock/linux-host/v/0.1.0-preview.5) detects the processor and Linux variant, verifies the archive and leaves it ready for [installation](linux/README.md).
 
 ```sh
-npm exec --package=https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-linux-host-0.1.0-preview.5.tgz -- copyblock-linux download
+npx @copyblock/linux-host@0.1.0-preview.5 download
 ```
 
-**Add Copyblock to Express 5.** Run this in your Node project, then follow the [Express and React guide](react/README.md) to connect a page to the Host. Both commands use versioned packages from GitHub Releases.
+**Add Copyblock to Express 5.** Install [@copyblock/react](https://www.npmjs.com/package/@copyblock/react/v/0.1.0-preview.5) in your Node project, then follow the [Express and React guide](react/README.md) to connect a page to the Host.
 
 ```sh
-npm install express@5 https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-react-0.1.0-preview.5.tgz
+npm install express@5 @copyblock/react@0.1.0-preview.5
 ```
+
+Prefer GitHub downloads? Get the [Linux helper](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-linux-host-0.1.0-preview.5.tgz) or [Express adapter](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-react-0.1.0-preview.5.tgz) from the same release.
 
 ## How it works
 

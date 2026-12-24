@@ -18,6 +18,12 @@ Use a distribution supported by .NET 10. Minimal installations may need native l
 With Node.js 22 or later, the [npm helper](https://github.com/SamPotts1996/Copyblock/tree/main/linux/npm) picks the build for this server and verifies its SHA-256. Run it in a private directory outside the web root. To download for a different machine, append `--target` with `linux-x64`, `linux-arm64`, `linux-musl-x64` or `linux-musl-arm64`.
 
 ```sh
+npx @copyblock/linux-host@0.1.0-preview.5 download
+```
+
+If your npm registry cannot find the preview, use the identical package on GitHub.
+
+```sh
 npm exec --package=https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-linux-host-0.1.0-preview.5.tgz -- copyblock-linux download
 ```
 

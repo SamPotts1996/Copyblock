@@ -21,7 +21,7 @@ Open [Copyblock.slnx](dotnet/Copyblock.slnx) in Visual Studio to work on the .NE
 python build.py --packages
 ```
 
-The output folder is `dist/0.1.0-preview.5/dist/`. The command only builds local files. Use the versioned files directly until a registry release is published.
+The output folder is `dist/0.1.0-preview.5/dist/`. The command only builds local files. For published packages, see the [npm commands](README.md#npm) and [NuGet packages](https://www.nuget.org/packages/Copyblock.AspNetCore/0.1.0-preview.5).
 
 - **NuGet** — Point a private feed at the output. Reference just `Copyblock.AspNetCore` for a web project. Keep the matching Engine and Captcha packages in the feed for dependency resolution. For puzzles alone, install only `Copyblock.Captcha`.
 - **npm** — From your Express project, run `npm install /path/to/copyblock-react-0.1.0-preview.5.tgz`. Start the matching Host separately. The server entry point remains `createCopyblock()`.

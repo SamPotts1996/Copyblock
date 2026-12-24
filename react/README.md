@@ -28,13 +28,13 @@ dotnet Copyblock.Host.dll --mode Observe
 
 ## 2. Protect the page and API
 
-In your Node project, install the adapter and Express 5 directly from the versioned release.
+Install Express 5 and the [Preview 5 adapter](https://www.npmjs.com/package/@copyblock/react/v/0.1.0-preview.5) in your Node project. Include the version so npm selects the preview.
 
 ```sh
-npm install express@5 https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-react-0.1.0-preview.5.tgz
+npm install express@5 @copyblock/react@0.1.0-preview.5
 ```
 
-If you already downloaded the preview, you can instead copy `dist/copyblock-react-0.1.0-preview.5.tgz` to your project root and run the following.
+For a local installation, [download the adapter](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-react-0.1.0-preview.5.tgz) to your project root and run the following.
 
 ```sh
 npm install express@5 ./copyblock-react-0.1.0-preview.5.tgz
