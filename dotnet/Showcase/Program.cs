@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Copyblock.AspNetCore;
+using Copyblock.Engine;
 using Copyblock.Captcha;
 
 // Only offline documentation gets practice examples with answers. No live session is involved.

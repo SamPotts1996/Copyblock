@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0-preview.4",
-  "instructions": "https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md",
+  "version": "0.1.0-preview.5",
+  "instructions": "https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.5/agent/start.md",
   "kit": {
-    "url": "https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-ai-0.1.0-preview.4.zip",
-    "sha256": "2a70e3cb359452095bbd1556c114a4ecd891c030ac3c0dcd4e30484a1fe704d0",
-    "bytes": 209291,
+    "url": "https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-ai-0.1.0-preview.5.zip",
+    "sha256": "038f10b8eb96254fbfef50ddf8581d3dc808860427fd49b06c83e24c2ca9230b",
+    "bytes": 247777,
     "root": "copyblock-ai/"
   },
   "pathsRelativeTo": "kit.root",

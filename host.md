@@ -6,7 +6,7 @@ Use this service for React on Express, WordPress and Rust with Axum. ASP.NET Cor
 
 Use an isolated server or container with both processes in the same network namespace. This preview binds only to `127.0.0.1:7319`. Run one service for one site per namespace. Two independent sites cannot share the port or the session store. Keep this port private and never forward internet traffic to it. Use HTTPS on your website at the domain root.
 
-Install the [ASP.NET Core 10 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for your operating system. Extract `dist/copyblock-host-0.1.0-preview.4.zip` to a private directory outside the web root. This is a portable, framework-dependent server. A PHP-only host, static hosting or an isolated serverless function cannot run this configuration.
+Install the [ASP.NET Core 10 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for your operating system. Extract `dist/copyblock-host-0.1.0-preview.5.zip` to a private directory outside the web root. This is a portable, framework-dependent server. A PHP-only host, static hosting or an isolated serverless function cannot run this configuration.
 
 ## Give both processes a key
 

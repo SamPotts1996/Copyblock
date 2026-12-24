@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Copyblock.AspNetCore;
+using Copyblock.Engine;
 
 var key = Environment.GetEnvironmentVariable("COPYBLOCK_KEY");
 if (key is not { Length: 64 } || !key.All(char.IsAsciiHexDigit))
@@ -28,13 +29,13 @@ builder.WebHost.UseKestrelCore().ConfigureKestrel(server =>
 });
 builder.Logging.AddSimpleConsole().AddFilter("Microsoft.AspNetCore", LogLevel.Warning);
 var app = builder.Build();
-using var gate = new VisitorGate(mode, app.Logger, new ResponseChoice(new CopyblockOptions()));
+using var gate = new VisitorGate(new VisitorOptions { Mode = mode }, app.Logger);
 app.Logger.LogInformation("Copyblock {Mode} on loopback port 7319", mode);
 app.Run(async context =>
 {
     var request = context.Request;
     var response = context.Response;
-    Decision.PreventCaching(response);
+    HttpDecision.PreventCaching(response);
     if (!HttpMethods.IsPost(request.Method) || request.Path != "/v1/check" || request.QueryString.HasValue)
     {
         response.StatusCode = 404;

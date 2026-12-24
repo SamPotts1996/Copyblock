@@ -4,8 +4,8 @@ Prepare one reviewable local change. Start in Observe mode with updates, reporti
 
 ## Get the verified kit
 
-1. Download [Copyblock 0.1.0-preview.4](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-ai-0.1.0-preview.4.zip) as a file outside the public web root. Use this exact URL and allow only HTTPS redirects to GitHub’s release-assets.githubusercontent.com download host. Never pipe a download into a shell.
-2. Check the ZIP's SHA-256 before extracting. The expected value is `2a70e3cb359452095bbd1556c114a4ecd891c030ac3c0dcd4e30484a1fe704d0`. Stop on mismatch. If downloads are unavailable, ask for this exact kit instead of guessing a registry package.
+1. Download [Copyblock 0.1.0-preview.5](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-ai-0.1.0-preview.5.zip) as a file outside the public web root. Use this exact URL and allow only HTTPS redirects to GitHub’s release-assets.githubusercontent.com download host. Never pipe a download into a shell.
+2. Check the ZIP's SHA-256 before extracting. The expected value is `038f10b8eb96254fbfef50ddf8581d3dc808860427fd49b06c83e24c2ca9230b`. Stop on mismatch. If downloads are unavailable, ask for this exact kit instead of guessing a registry package.
 3. Extract the archive to a fresh private directory. Reject absolute paths, parent traversal and symbolic links. Read `copyblock-ai/INSTALL.md`. All instructions below refer to that folder.
 
 ## Choose the server
@@ -30,4 +30,4 @@ Start with one suitable read-only page. Follow `collective.md` for puzzle and re
 
 Keep existing permissions and site changes. Avoid duplicate integration on another run. Follow project testing preferences. Report the files changed, coverage, anything left public, checks performed and how to undo the change. Leave enforcement and deployment to the owner.
 
-[Machine-readable release manifest](https://github.com/SamPotts1996/Copyblock/blob/v0.1.0-preview.4/agent/release.json)
+[Machine-readable release manifest](https://github.com/SamPotts1996/Copyblock/blob/v0.1.0-preview.5/agent/release.json)

@@ -4,8 +4,9 @@
   "id": "dotnet",
   "guide": "README.md",
   "packages": [
-    "Copyblock.AspNetCore.0.1.0-preview.4.nupkg",
-    "Copyblock.Captcha.0.1.0-preview.4.nupkg"
+    "Copyblock.AspNetCore.0.1.0-preview.5.nupkg",
+    "Copyblock.Engine.0.1.0-preview.5.nupkg",
+    "Copyblock.Captcha.0.1.0-preview.5.nupkg"
   ],
   "requiresHost": false,
   "defaults": {
@@ -31,7 +32,7 @@
     "Use collective.md for options. Set COPYBLOCK_PUZZLE and COPYBLOCK_DECOY only as requested. Default to Symbols, Forbidden and Notice. Branding is off unless the owner approves a specific public snapshot. In Decoy mode select the landing and deeper pages explicitly, then set COPYBLOCK_BRAND_PATH and COPYBLOCK_BRAND_FILE together on the application.",
     "Check for existing integration and preserve local changes. Verify these packages against dist/SHA256SUMS.txt. Keep dependencies outside public folders.",
     "Choose one read-only page. Keep existing authorisation and exclude that page, its protected data and POST /_copyblock/check from shared caches.",
-    "Copy both nupkg files to a project-scoped feed. Respect existing NuGet source mappings. Add a Copyblock.AspNetCore reference pinned to 0.1.0-preview.4.",
+    "Copy the three matching nupkg files (AspNetCore, Engine and Captcha) to a project-scoped feed. Respect existing NuGet source mappings. Add a Copyblock.AspNetCore reference pinned to 0.1.0-preview.5.",
     "Import Copyblock.AspNetCore and register UseCopyblock once after trusted proxy handling and HTTPS redirection, before caches, static files and endpoints.",
     "Replace the example with a literal GET and HEAD page path and only its dedicated asset prefixes. Omit Assets when there is no dedicated prefix."
   ],

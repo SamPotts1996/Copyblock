@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Copyblock request decisions, reading sessions, crawler responses and optional signed rule updates for server integrations.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Copyblock.Captcha/Copyblock.Captcha.csproj" />
+    <Compile Include="../Shared/DetectionRelease.cs" Link="DetectionRelease.cs" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

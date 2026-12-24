@@ -1,11 +1,10 @@
 using System.Security.Cryptography;
 using System.Text;
+using Copyblock.AspNetCore;
 
-namespace Copyblock.AspNetCore;
+namespace Copyblock.Engine;
 
-public enum DecoyTemplate { Notice, Studio, Journal, Catalogue, Coast, Unstable }
-
-internal static class DecoyTemplates
+public static class DecoyTemplates
 {
     // HTML parsers normalise CRLF before checking the inline stylesheet hash.
     private static readonly string Css = """
@@ -37,12 +36,12 @@ internal static class DecoyTemplates
         @media(max-width:520px){.journal svg{float:none;margin:auto;width:65%}}
         """.ReplaceLineEndings("\n");
 
-    internal static readonly string Policy =
+    public static readonly string Policy =
         "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; style-src 'sha256-" +
         Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(Css))) + "'";
 
     // Pre-render the documents once. Only the template selection varies between requests.
-    internal static string Render(DecoyTemplate template) => template switch
+    public static string Render(DecoyTemplate template) => template switch
     {
         DecoyTemplate.Notice => Notice,
         DecoyTemplate.Studio => Studio,

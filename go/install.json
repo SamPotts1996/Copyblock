@@ -4,8 +4,8 @@
   "id": "go",
   "guide": "README.md",
   "packages": [
-    "copyblock-go-0.1.0-preview.4.zip",
-    "copyblock-host-0.1.0-preview.4.zip"
+    "copyblock-go-0.1.0-preview.5.zip",
+    "copyblock-host-0.1.0-preview.5.zip"
   ],
   "requiresHost": true,
   "defaults": {

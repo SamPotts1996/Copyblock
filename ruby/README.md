@@ -10,8 +10,8 @@ Put Copyblock in front of Rails, Sinatra or another Rack app. A single middlewar
 
 ## Start in Observe
 
-1. Extract `dist/copyblock-ruby-0.1.0-preview.4.zip`. Copy `copyblock-ruby/copyblock.rb` into `lib/copyblock.rb` in your application, outside its public folder.
-2. Extract `dist/copyblock-host-0.1.0-preview.4.zip` into a private directory. Set the same random 64-character hexadecimal `COPYBLOCK_KEY` in the Ruby and Host environments through your secret manager.
+1. Extract `dist/copyblock-ruby-0.1.0-preview.5.zip`. Copy `copyblock-ruby/copyblock.rb` into `lib/copyblock.rb` in your application, outside its public folder.
+2. Extract `dist/copyblock-host-0.1.0-preview.5.zip` into a private directory. Set the same random 64-character hexadecimal `COPYBLOCK_KEY` in the Ruby and Host environments through your secret manager.
 3. In the Host directory, run the following command.
 
 ```sh

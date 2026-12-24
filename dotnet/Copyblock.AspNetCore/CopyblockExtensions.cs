@@ -1,4 +1,7 @@
+using System.Runtime.CompilerServices;
 using Copyblock.Captcha;
+using Copyblock.Engine;
+using Copyblock.AspNetCore;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
@@ -6,18 +9,16 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
+[assembly: TypeForwardedTo(typeof(CopyblockMode))]
+[assembly: TypeForwardedTo(typeof(DetectionResponse))]
+[assembly: TypeForwardedTo(typeof(DecoyTemplate))]
+
 namespace Copyblock.AspNetCore;
 
-public sealed class CopyblockOptions
+public sealed class CopyblockOptions : VisitorOptions
 {
     private readonly HashSet<PathString> _pages = [];
     private readonly HashSet<PathString> _assets = [];
-    public CopyblockMode Mode { get; set; } = CopyblockMode.Observe;
-    public DetectionResponse OnDetection { get; set; } = ResponseChoice.Read("COPYBLOCK_RESPONSE", DetectionResponse.Forbidden);
-    public PuzzleKind Puzzle { get; set; } = ResponseChoice.Read("COPYBLOCK_PUZZLE", PuzzleKind.Symbols);
-    public DecoyTemplate Decoy { get; set; } = ResponseChoice.Read("COPYBLOCK_DECOY", DecoyTemplate.Notice);
-    public string? BrandPath { get; set; } = Environment.GetEnvironmentVariable("COPYBLOCK_BRAND_PATH");
-    public string? BrandFile { get; set; } = Environment.GetEnvironmentVariable("COPYBLOCK_BRAND_FILE");
 
     public void Page(string path) => _pages.Add(Validate(path));
     public void Assets(string prefix) => _assets.Add(prefix == "/" ?
@@ -58,7 +59,7 @@ public static class CopyblockExtensions
         var match = settings.MatchRoutes();
         var mode = settings.Mode;
         var logger = app.ApplicationServices.GetRequiredService<ILoggerFactory>().CreateLogger("Copyblock");
-        var gate = new VisitorGate(mode, logger, new ResponseChoice(settings, match));
+        var gate = new VisitorGate(settings, logger, path => match(path) == "page");
         app.ApplicationServices.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(gate.Dispose);
         return app.Use(next => async context =>
         {
@@ -72,7 +73,7 @@ public static class CopyblockExtensions
             var response = context.Response;
             response.OnStarting(() =>
             {
-                Decision.PreventCaching(response);
+                HttpDecision.PreventCaching(response);
                 return Task.CompletedTask;
             });
             if (request.PathBase.HasValue || (mode == CopyblockMode.Enforce && !request.IsHttps))

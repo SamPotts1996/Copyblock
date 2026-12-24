@@ -4,8 +4,8 @@
   "id": "react",
   "guide": "README.md",
   "packages": [
-    "copyblock-react-0.1.0-preview.4.tgz",
-    "copyblock-host-0.1.0-preview.4.zip"
+    "copyblock-react-0.1.0-preview.5.tgz",
+    "copyblock-host-0.1.0-preview.5.zip"
   ],
   "requiresHost": true,
   "defaults": {

@@ -3,7 +3,6 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Copyblock.Captcha/Copyblock.Captcha.csproj" />
-    <Compile Include="../Copyblock.AspNetCore/DecoyTemplates.cs" Link="DecoyTemplates.cs" />
+    <ProjectReference Include="../Copyblock.Engine/Copyblock.Engine.csproj" />
   </ItemGroup>
 </Project>

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#choose-your-stack">Find your stack</a> ·
   <a href="#install-with-ai">Install with AI</a> ·
-  <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.4">Downloads</a> ·
+  <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.5">Downloads</a> ·
   <a href="#try-the-demo">Try the demo</a> ·
   <a href="docs/README.md">All docs</a>
 · <a href="LICENSE.md">Community Licence</a>
@@ -18,6 +18,8 @@ A developer takes down a live demo. A designer puts a portfolio behind a passwor
 We want a web where people can still learn from each other. That’s why Copyblock lives on GitHub. You can read the code, adapt it for your site and use an AI assistant to install it. **The person who made the work should decide who gets to collect it and train on it.**
 
 ## How it works
+
+**Building from source?** [Choose a module](MODULES.md) or run `python build.py --packages` for the local NuGet, npm and Host packages. [Review installation and runtime permissions](SECURITY.md) before you deploy.
 
 Pick a page and the files it uses. In Enforce mode, visitors solve a short puzzle and known crawlers get **403 Forbidden** by default.
 
@@ -39,7 +41,7 @@ Pick the server that delivers your pages. Each guide covers setup, what visitors
 
 **Hosting.** ASP.NET Core runs the check in your app. The six other integrations call [Copyblock Host](host.md) on the same server, which requires the ASP.NET Core 10 runtime. Static hosting alone cannot run Copyblock.
 
-[Download the full preview](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-preview-0.1.0-preview.4.zip) for the packages, offline installer and interactive guides. Extract it, then open `docs/index.html` to try the puzzles and decoys. The GitHub source checkout contains the build scripts. [Build from source](QUICKSTART.md#build-from-source).
+[Download the full preview](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-preview-0.1.0-preview.5.zip) for the packages, offline installer and interactive guides. Extract it, then open `docs/index.html` to try the puzzles and decoys. The GitHub source checkout contains the build scripts. [Build from source](QUICKSTART.md#build-from-source).
 
 ## Install with AI
 
@@ -48,12 +50,12 @@ Use a local assistant or a hosted agent whose terms and settings prevent trainin
 Paste this into your agent with your website project open.
 
 ```text
-Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md
+Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.5/agent/start.md
 ```
 
 Your agent picks the matching integration and starts in **Observe**. You can see what would be blocked before you turn on the CAPTCHA. The agent leaves deployment to you.
 
-If the agent can’t open GitHub, attach the [AI kit](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-ai-0.1.0-preview.4.zip) and ask it to follow `INSTALL.md`.
+If the agent can’t open GitHub, attach the [AI kit](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-ai-0.1.0-preview.5.zip) and ask it to follow `INSTALL.md`.
 
 [Read the instructions](INSTALL.md) · [Inspect the release manifest](agent/release.json) · [View the JSON format](agent/recipe.schema.json)
 

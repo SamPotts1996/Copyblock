@@ -5,8 +5,8 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <Compile Include="../Shared/DetectionRelease.cs" Link="DetectionRelease.cs" />
-    <ProjectReference Include="../Copyblock.Captcha/Copyblock.Captcha.csproj" />
+    <Compile Include="../Shared/HttpDecision.cs" Link="HttpDecision.cs" />
+    <ProjectReference Include="../Copyblock.Engine/Copyblock.Engine.csproj" />
     <None Include="../README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

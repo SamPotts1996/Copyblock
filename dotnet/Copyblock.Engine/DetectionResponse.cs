@@ -1,9 +1,8 @@
 using System.Text;
 using Copyblock.Captcha;
+using Copyblock.AspNetCore;
 
-namespace Copyblock.AspNetCore;
-
-public enum DetectionResponse { Forbidden, Decoy }
+namespace Copyblock.Engine;
 
 // One immutable response policy per app. Only an owner-selected static file can become a brand page.
 internal sealed class ResponseChoice
@@ -21,7 +20,7 @@ internal sealed class ResponseChoice
         throw new ArgumentException($"Choose one of {string.Join(", ", Enum.GetNames<T>())} for {key}.");
     }
 
-    internal ResponseChoice(CopyblockOptions options, Func<Microsoft.AspNetCore.Http.PathString, string?>? match = null)
+    internal ResponseChoice(VisitorOptions options, Func<string, bool>? isProtectedPage)
     {
         if (!Enum.IsDefined(options.Puzzle) || !Enum.IsDefined(options.Decoy) || !Enum.IsDefined(options.OnDetection))
             throw new ArgumentException("Unknown Copyblock puzzle, decoy or crawler response.");
@@ -38,7 +37,7 @@ internal sealed class ResponseChoice
             path.Any(c => !(char.IsAsciiLetterOrDigit(c) || c is '/' or '.' or '-' or '_')) ||
             path.Split('/').Any(part => part is "." or "..") ||
             path.StartsWith("/_copyblock", StringComparison.OrdinalIgnoreCase) ||
-            (match != null && match(path) != "page"))
+            (isProtectedPage != null && !isProtectedPage(path)))
             throw new ArgumentException("Choose one protected page path for branding, such as / or /about.");
         _brandPath = path.TrimEnd('/');
         if (!Path.IsPathFullyQualified(file) || !file.EndsWith(".html", StringComparison.OrdinalIgnoreCase))

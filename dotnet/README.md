@@ -35,14 +35,13 @@ dotnet run --project dotnet/Sample -- --urls https://localhost:7291 --mode Enfor
 
 ## Add the packages
 
-Copy both `.nupkg` files from `dist/` into `copyblock-feed/` beside your `.csproj`. Run these commands from the project folder.
+From the modular preview, copy all three matching `.nupkg` files from `dist/` into a private local feed. From your web project, add a single reference using the absolute path to that feed.
 
 ```sh
-dotnet nuget add source ./copyblock-feed --name CopyblockPreview
-dotnet add package Copyblock.AspNetCore --version 0.1.0-preview.4
+dotnet add package Copyblock.AspNetCore --version 0.1.0-preview.5 --source "/absolute/path/to/copyblock-feed"
 ```
 
-NuGet also installs `Copyblock.Captcha`. Register the local source on each build machine using a stable absolute path. If you use package source mapping, map both package names to this source. Keep the feed outside public directories and exclude it from deployment.
+NuGet also resolves `Copyblock.Engine` and `Copyblock.Captcha`. For repeatable restores on other machines, add the feed to the project's existing NuGet configuration and map all three names to it. Keep the feed outside public directories and exclude it from deployment. Preview 4 remains a separate two-package release.
 
 ## Choose the routes
 

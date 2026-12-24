@@ -8,7 +8,7 @@ Read [why we built Copyblock](../README.md) and the [Community Licence](../LICEN
 
 ## Install with an agent
 
-Attach the [AI kit](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-ai-0.1.0-preview.4.zip) to a coding agent with your website project open. Copy this instruction.
+Attach the [AI kit](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-ai-0.1.0-preview.5.zip) to a coding agent with your website project open. Copy this instruction.
 
 ```text
 Install Copyblock on this website using INSTALL.md in the attached Copyblock kit.
@@ -17,7 +17,7 @@ Install Copyblock on this website using INSTALL.md in the attached Copyblock kit
 If your agent can open GitHub, skip the attachment.
 
 ```text
-Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md
+Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.5/agent/start.md
 ```
 
 The agent should identify your server, choose the matching instructions and prepare a change to one page. It should leave the site in Observe mode and show you how to undo the change.

@@ -2,7 +2,7 @@
 
 Check the [Community Licence](LICENSE.md) for eligibility. Use a local assistant or a hosted agent with terms and settings that prevent training on your submission and reuse for other customers.
 
-Open your website project in a coding agent. Use the [full preview bundle](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-preview-0.1.0-preview.4.zip) for the offline installer or give the agent the GitHub URL below.
+Open your website project in a coding agent. Use the [full preview bundle](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-preview-0.1.0-preview.5.zip) for the offline installer or give the agent the GitHub URL below.
 
 ## Use a coding agent
 
@@ -21,7 +21,7 @@ The installer never reads your project. Your coding agent needs access to the pr
 Paste this instruction into an agent that can open GitHub and edit your project.
 
 ```text
-Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md
+Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.5/agent/start.md
 ```
 
 Your agent needs access to the instructions and the ZIP. The instructions identify one exact kit, its checksum and a JSON file for each framework. If the agent cannot fetch the kit, attach it yourself using the steps above.
@@ -64,7 +64,9 @@ python -m pip install markdown-it-py Pygments
 python build.py
 ```
 
-The build writes local files and never deploys your website.
+The build writes a self-contained release folder under `dist/0.1.0-preview.5/`. Open that folder first. The paths below are relative to it, or to the root of an extracted preview. Existing downloads stay untouched.
+
+For the three NuGet packages, npm tarball and local Host alone, use `python build.py --packages`. See [the module guide](MODULES.md) to choose what to install.
 
 | File | Use it for |
 | --- | --- |

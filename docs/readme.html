@@ -21,7 +21,7 @@
 <p align="center">
   <a href="#choose-your-stack">Find your stack</a> ·
   <a href="#install-with-ai">Install with AI</a> ·
-  <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.4">Downloads</a> ·
+  <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.5">Downloads</a> ·
   <a href="#try-the-demo">Try the demo</a> ·
   <a href="index.html">All docs</a>
 · <a href="../LICENSE.md">Community Licence</a>
@@ -30,6 +30,7 @@
 <p>A developer takes down a live demo. A designer puts a portfolio behind a password. The next person trying to learn how it was done finds a sign-in screen.</p>
 <p>We want a web where people can still learn from each other. That’s why Copyblock lives on GitHub. You can read the code, adapt it for your site and use an AI assistant to install it. <strong>The person who made the work should decide who gets to collect it and train on it.</strong></p>
 <h2 id="how-it-works">How it works</h2>
+<p><strong>Building from source?</strong> <a href="../MODULES.md">Choose a module</a> or run <code>python build.py --packages</code> for the local NuGet, npm and Host packages. <a href="../SECURITY.md">Review installation and runtime permissions</a> before you deploy.</p>
 <p>Pick a page and the files it uses. In Enforce mode, visitors solve a short puzzle and known crawlers get <strong>403 Forbidden</strong> by default.</p>
 <p>Choose from <a href="collective.html">eight puzzles and five standard decoy pages</a>. You can also give AI assistants an approved introduction to your brand while serving a decoy on deeper protected pages.</p>
 <h2 id="choose-your-stack">Choose your stack</h2>
@@ -81,14 +82,14 @@
 </tbody>
 </table></div>
 <p><strong>Hosting.</strong> ASP.NET Core runs the check in your app. The six other integrations call <a href="host.html">Copyblock Host</a> on the same server, which requires the ASP.NET Core 10 runtime. Static hosting alone cannot run Copyblock.</p>
-<p><a href="https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-preview-0.1.0-preview.4.zip">Download the full preview</a> for the packages, offline installer and interactive guides. Extract it, then open <code>docs/index.html</code> to try the puzzles and decoys. The GitHub source checkout contains the build scripts. <a href="quickstart.html#build-from-source">Build from source</a>.</p>
+<p><a href="https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-preview-0.1.0-preview.5.zip">Download the full preview</a> for the packages, offline installer and interactive guides. Extract it, then open <code>docs/index.html</code> to try the puzzles and decoys. The GitHub source checkout contains the build scripts. <a href="quickstart.html#build-from-source">Build from source</a>.</p>
 <h2 id="install-with-ai">Install with AI</h2>
 <p>Use a local assistant or a hosted agent whose terms and settings prevent training on the material you share and reuse for other customers. <a href="../LICENSE.md">Check the licence</a> before sharing the kit.</p>
 <p>Paste this into your agent with your website project open.</p>
-<pre><code class="language-text">Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md
+<pre><code class="language-text">Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.5/agent/start.md
 </code></pre>
 <p>Your agent picks the matching integration and starts in <strong>Observe</strong>. You can see what would be blocked before you turn on the CAPTCHA. The agent leaves deployment to you.</p>
-<p>If the agent can’t open GitHub, attach the <a href="https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-ai-0.1.0-preview.4.zip">AI kit</a> and ask it to follow <code>INSTALL.md</code>.</p>
+<p>If the agent can’t open GitHub, attach the <a href="https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-ai-0.1.0-preview.5.zip">AI kit</a> and ask it to follow <code>INSTALL.md</code>.</p>
 <p><a href="agents.html">Read the instructions</a> · <a href="../agent/release.json">Inspect the release manifest</a> · <a href="../agent/recipe.schema.json">View the JSON format</a></p>
 <h2 id="try-the-demo">Try the demo</h2>
 <p>With the .NET 10 SDK and a <a href="dotnet.html">trusted local HTTPS certificate</a>, run the sample from this folder.</p>

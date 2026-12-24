@@ -1,7 +1,7 @@
 using Copyblock.Releases;
 using Microsoft.Extensions.Logging;
 
-namespace Copyblock.AspNetCore;
+namespace Copyblock.Engine;
 
 // Observe and Enforce share the same version. A release cannot select routes or turn on enforcement.
 internal sealed class CollectiveUpdates : IDisposable

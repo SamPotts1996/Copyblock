@@ -4,8 +4,8 @@
   "id": "python",
   "guide": "README.md",
   "packages": [
-    "copyblock-python-0.1.0-preview.4.zip",
-    "copyblock-host-0.1.0-preview.4.zip"
+    "copyblock-python-0.1.0-preview.5.zip",
+    "copyblock-host-0.1.0-preview.5.zip"
   ],
   "requiresHost": true,
   "defaults": {

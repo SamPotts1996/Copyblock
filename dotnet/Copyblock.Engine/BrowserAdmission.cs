@@ -1,7 +1,6 @@
 using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.Http;
 
-namespace Copyblock.AspNetCore;
+namespace Copyblock.Engine;
 
 internal enum BrowserFamily { Unknown, Chrome, Edge, Firefox, Safari }
 
@@ -32,15 +31,14 @@ internal static class BrowserAdmission
     // Chromium varies punctuation in its synthetic brand entry.
     static readonly Regex Padding = Rule(@"\ANot[^A-Za-z0-9]A[^A-Za-z0-9]Brand[);]?\z");
 
-    public static BrowserAdmissionDecision Evaluate(IHeaderDictionary headers)
+    internal static BrowserAdmissionDecision Evaluate(string userAgent, string brands)
     {
-        var values = headers.UserAgent;
-        if (values.Count == 0 || string.IsNullOrWhiteSpace(values[0]))
+        if (string.IsNullOrWhiteSpace(userAgent))
             return new(BrowserFamily.Unknown, false, "missing-browser");
-        if (values.Count != 1 || values[0]!.Length > 1024)
+        if (userAgent.Length > 1024)
             return new(BrowserFamily.Unknown, false, "invalid-browser");
 
-        var match = Envelope.Match(values[0]!);
+        var match = Envelope.Match(userAgent);
         if (!match.Success) return new(BrowserFamily.Unknown, false, "unknown-browser");
         var platform = match.Groups["platform"].Value;
         var products = match.Groups["products"].Value;
@@ -50,7 +48,7 @@ internal static class BrowserAdmission
 
         var family = Family(products);
         if (family == BrowserFamily.Unknown) return new(family, false, "unknown-browser");
-        if (headers.TryGetValue("Sec-CH-UA", out var list) && !MatchesBrands(list.ToString(), family))
+        if (brands.Length != 0 && !MatchesBrands(brands, family))
             return new(family, false, "inconsistent-brands");
         return new(family, true, "recognised");
     }

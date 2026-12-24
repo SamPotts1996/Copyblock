@@ -18,7 +18,7 @@ For a temporary PowerShell 7 session, generate the key once and pass the same en
 $env:COPYBLOCK_KEY = [Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
 ```
 
-Extract `dist/copyblock-host-0.1.0-preview.4.zip` and run this from the extracted host folder.
+Extract `dist/copyblock-host-0.1.0-preview.5.zip` and run this from the extracted host folder.
 
 ```sh
 dotnet Copyblock.Host.dll --mode Observe
@@ -28,7 +28,7 @@ If you have the full source tree, you can instead run `dotnet run --project dotn
 
 ## 2. Run the portfolio example
 
-Keep the host running. Open the `rust/` source folder or extract `dist/copyblock-axum-0.1.0-preview.4.zip`. Run the example from the crate folder containing `Cargo.toml`.
+Keep the host running. Open the `rust/` source folder or extract `dist/copyblock-axum-0.1.0-preview.5.zip`. Run the example from the crate folder containing `Cargo.toml`.
 
 ```sh
 cargo run --example portfolio

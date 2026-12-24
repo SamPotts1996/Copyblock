@@ -5,6 +5,7 @@
     <EnableDefaultContentItems>false</EnableDefaultContentItems>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Copyblock.AspNetCore/Copyblock.AspNetCore.csproj" />
+    <Compile Include="../Shared/HttpDecision.cs" Link="HttpDecision.cs" />
+    <ProjectReference Include="../Copyblock.Engine/Copyblock.Engine.csproj" />
   </ItemGroup>
 </Project>

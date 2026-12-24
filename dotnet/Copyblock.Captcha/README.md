@@ -19,7 +19,7 @@ For a website, install the middleware for your platform. It owns the cookie, sub
 
 ## Embed the component in a server
 
-For a custom .NET 10 integration, register the local folder containing `Copyblock.Captcha.0.1.0-preview.4.nupkg` as a NuGet package source. Install `Copyblock.Captcha` at version `0.1.0-preview.4`. Keep the challenge instance in the visitor's short-lived server session between requests.
+For a custom .NET 10 integration, register the local folder containing `Copyblock.Captcha.0.1.0-preview.5.nupkg` as a NuGet package source. Install `Copyblock.Captcha` at version `0.1.0-preview.5`. Keep the challenge instance in the visitor's short-lived server session between requests.
 
 ```csharp
 using Copyblock.Captcha;

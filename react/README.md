@@ -2,6 +2,8 @@
 
 Protect a React page and its API with one visitor puzzle. Express handles the check before React loads.
 
+Use this adapter on the server. The local [Copyblock Host](https://github.com/SamPotts1996/Copyblock/blob/main/host.md) handles detection, puzzles and reading sessions. The adapter passes the request to that service and translates its decision into an Express response.
+
 ## Requirements
 
 - Node 22+, Express 5 and an existing React + Vite project for this example
@@ -12,7 +14,7 @@ Protect a React page and its API with one visitor puzzle. Express handles the ch
 
 ## 1. Start the local service
 
-1. Install the ASP.NET Core 10 Runtime and extract `dist/copyblock-host-0.1.0-preview.4.zip`.
+1. Install the ASP.NET Core 10 Runtime and extract `dist/copyblock-host-0.1.0-preview.5.zip`.
 2. Set the same `COPYBLOCK_KEY` in Node and Copyblock Host through your secret manager. Use 64 random hexadecimal characters. Keep it out of the client build and all `VITE_*` variables.
 3. From the extracted host folder, start in **Observe**. The page loads while Copyblock logs its decisions.
 
@@ -22,10 +24,10 @@ dotnet Copyblock.Host.dll --mode Observe
 
 ## 2. Protect the page and API
 
-Copy `dist/copyblock-react-0.1.0-preview.4.tgz` from the preview into your project root. Run this from that folder.
+Copy `dist/copyblock-react-0.1.0-preview.5.tgz` from the preview into your project root. Run this from that folder.
 
 ```sh
-npm install express@5 ./copyblock-react-0.1.0-preview.4.tgz
+npm install express@5 ./copyblock-react-0.1.0-preview.5.tgz
 ```
 
 For TypeScript, also install `@types/express@5` as a development dependency.
@@ -93,7 +95,7 @@ The [Vite build](https://vite.dev/guide/static-deploy.html) goes in `dist` by de
 
 Open the site and follow **Open portfolio**. In Observe, you should see **Coastal identity project** straight away.
 
-Choose [visitor puzzles and crawler responses](../collective.md) in the Copyblock Host environment. Defaults are symbol matching and HTTP 403. To share an approved brand introduction, attach `gate.page` separately to the landing page and each deeper protected page. Use `gate.asset` for protected data.
+Choose [visitor puzzles and crawler responses](https://github.com/SamPotts1996/Copyblock/blob/main/collective.md) in the Copyblock Host environment. Defaults are symbol matching and HTTP 403. To share an approved brand introduction, attach `gate.page` separately to the landing page and each deeper protected page. Use `gate.asset` for protected data.
 
 Restart Copyblock Host with `--mode Enforce`. In a fresh browser session, solve the puzzle to see the title. In a second fresh session, opening `/api/portfolio` directly should return 403. Also try a phone, a deep link and keyboard navigation.
 

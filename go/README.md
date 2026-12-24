@@ -5,7 +5,7 @@ Protect a portfolio handler and the files behind it with the same visitor check.
 ## Before you start
 
 - Use Go 1.23 or later, one public HTTPS origin and a server that can run [Copyblock Host](../host.md) beside the app. The Host requires the ASP.NET Core 10 Runtime.
-- Copy `copyblock.go` from the source folder or `dist/copyblock-go-0.1.0-preview.4.zip` into `internal/copyblock/` in your existing Go module. Keep the file outside the web root.
+- Copy `copyblock.go` from the source folder or `dist/copyblock-go-0.1.0-preview.5.zip` into `internal/copyblock/` in your existing Go module. Keep the file outside the web root.
 - Set the same private `COPYBLOCK_KEY` for the app and Host using the [Host setup guide](../host.md). Start the Host in **Observe** before enabling any handlers. A missing Host returns 503, including in Observe.
 
 Use your own canonical HTTPS origin without a trailing slash. Include the port if the browser uses a non-default one. Keep authentication, rate limits and server request timeouts in place.

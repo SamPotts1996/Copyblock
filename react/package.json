@@ -1,8 +1,16 @@
 {
   "name": "@copyblock/react",
-  "version": "0.1.0-preview.4",
+  "version": "0.1.0-preview.5",
   "description": "Server-side Copyblock visitor checks for React sites served by Express 5",
-  "private": true,
+  "author": "Sam Potts",
+  "homepage": "https://copyblock.co.uk/docs/react.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SamPotts1996/Copyblock.git",
+    "directory": "react"
+  },
+  "bugs": "https://github.com/SamPotts1996/Copyblock/issues",
+  "publishConfig": { "access": "public", "tag": "preview" },
   "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",
   "engines": { "node": ">=22" },
@@ -13,7 +21,7 @@
     }
   },
   "types": "./index.d.ts",
-  "files": ["index.js", "index.d.ts", "README.md", "LICENSE.md"],
+  "files": ["index.js", "index.d.ts", "lib/*.js", "README.md", "LICENSE.md"],
   "dependencies": { "on-headers": "^1.1.0" },
   "peerDependencies": { "express": "^5.0.0" }
 }

@@ -19,7 +19,7 @@ Back up your staging site. Generate a random 64-character hexadecimal `COPYBLOCK
 
 If PHP cannot read the environment, define `COPYBLOCK_KEY` in `wp-config.php` before WordPress loads. Keep the key out of source control, web pages and logs.
 
-Install ASP.NET Core Runtime 10 and extract `dist/copyblock-host-0.1.0-preview.4.zip`. Run this from the extracted host folder.
+Install ASP.NET Core Runtime 10 and extract `dist/copyblock-host-0.1.0-preview.5.zip`. Run this from the extracted host folder.
 
 ```sh
 dotnet Copyblock.Host.dll --mode Observe

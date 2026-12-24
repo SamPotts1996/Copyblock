@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Base/">
+    <Project Path="Copyblock.Captcha/Copyblock.Captcha.csproj" />
+    <Project Path="Copyblock.Engine/Copyblock.Engine.csproj" />
+  </Folder>
+  <Folder Name="/Adapters/">
+    <Project Path="Copyblock.AspNetCore/Copyblock.AspNetCore.csproj" />
+    <Project Path="Copyblock.Host/Copyblock.Host.csproj" />
+  </Folder>
+  <Folder Name="/Optional/">
+    <Project Path="Copyblock.Collective/Copyblock.Collective.csproj" />
+  </Folder>
+  <Folder Name="/Examples/">
+    <Project Path="Sample/Sample.csproj" />
+    <Project Path="Showcase/Showcase.csproj" />
+  </Folder>
+</Solution>

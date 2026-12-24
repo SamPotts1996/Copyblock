@@ -12,7 +12,7 @@ Protect a portfolio page and its original files before your app returns them. Pi
 ## Before you start
 
 1. Use Python 3.10 or later. For ASGI, use an asyncio server such as Uvicorn. Serve the site over HTTPS at the domain root.
-2. Follow the [Copyblock Host guide](../host.md). Extract `dist/copyblock-host-0.1.0-preview.4.zip` on the same machine and network namespace. The Host needs the ASP.NET Core 10 Runtime. Set the same private `COPYBLOCK_KEY` in both processes and start the Host in **Observe**.
+2. Follow the [Copyblock Host guide](../host.md). Extract `dist/copyblock-host-0.1.0-preview.5.zip` on the same machine and network namespace. The Host needs the ASP.NET Core 10 Runtime. Set the same private `COPYBLOCK_KEY` in both processes and start the Host in **Observe**.
 3. Copy `copyblock.py` from the Python adapter ZIP into the application’s import path, outside directories served to visitors. From a source checkout use `python/copyblock.py`. No pip package is required.
 4. In one of the examples below, replace `https://studio.example` with your public HTTPS origin, without a trailing slash. Change the protected paths to match your existing routes.
 
