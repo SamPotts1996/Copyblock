@@ -3,7 +3,7 @@
   "version": "0.1.0-preview.4",
   "description": "Server-side Copyblock visitor checks for React sites served by Express 5",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",
   "engines": { "node": ">=22" },
   "exports": {
@@ -13,7 +13,7 @@
     }
   },
   "types": "./index.d.ts",
-  "files": ["index.js", "index.d.ts", "README.md"],
+  "files": ["index.js", "index.d.ts", "README.md", "LICENSE.md"],
   "dependencies": { "on-headers": "^1.1.0" },
   "peerDependencies": { "express": "^5.0.0" }
 }

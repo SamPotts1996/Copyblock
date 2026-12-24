@@ -10,6 +10,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 from markdown_it import MarkdownIt
 from pygments import highlight
@@ -127,6 +129,7 @@ def landing():
     <p>Start with one page. See what Copyblock would block before you switch on the visitor check.</p>
     <nav class="stack-jump" aria-label="Find your integration">{"".join(f'<a href="{name}.html">{svg(name)}{pages[name][0]}</a>' for name in frameworks)}</nav></header>
     <section class="handoff" id="agent" aria-labelledby="agent-title">
+    <p class="fine">Check the <a href="../LICENSE.md">Community Licence</a> for eligibility. Use a local assistant or a provider whose terms and settings prevent training on your submission and reuse for other customers.</p>
     <div class="choice-title"><h2 id="agent-title">Use a coding agent</h2>
     <div class="modes" role="group" aria-label="Choose the source of the installation instructions">
     <button data-prompt="local" hidden aria-pressed="false">Local URL</button>
@@ -336,7 +339,7 @@ def install_files(zipped):
 
 def ai_setup():
     """Keep the setup page independent of the source tree by embedding the pinned archive."""
-    entries = ["INSTALL.md", "agent/detect.py", "agent/recipe.schema.json", *recipes, "host.md", "operations.md",
+    entries = ["LICENSE.md", "INSTALL.md", "agent/detect.py", "agent/recipe.schema.json", *recipes, "host.md", "operations.md",
                *[f"{name}/README.md" for name in frameworks], "collective.md",
                "dist/SHA256SUMS.txt", *["dist/"+name for name in packages]]
     archive(agent_kit, [(name, "copyblock-ai/"+name) for name in entries])
@@ -363,24 +366,43 @@ def ai_setup():
     (dist / "install.html").write_text(text, encoding="utf8")
 
 def package():
-    if "--assemble" not in sys.argv:
+    react_files = files("react", "README.md index.js index.d.ts package.json")
+    if "--assemble" in sys.argv:
+        licence = Path("LICENSE.md").read_bytes()
+        for filename in (gate, captcha):
+            with ZipFile(dist / filename) as package_zip:
+                if "LICENSE.md" not in package_zip.namelist() or package_zip.read("LICENSE.md") != licence:
+                    raise ValueError(f"Rebuild {filename} with the current LICENSE.md before assembling.")
+        with tarfile.open(dist / react, "r:gz") as package_tgz:
+            if "package/LICENSE.md" not in package_tgz.getnames() or package_tgz.extractfile("package/LICENSE.md").read() != licence:
+                raise ValueError(f"Rebuild {react} with the current LICENSE.md before assembling.")
+    else:
         for project in ("Copyblock.Captcha", "Copyblock.AspNetCore"):
             run("dotnet", "pack", "dotnet/"+project, "-c", "Release", "-o", "dist", "-p:DebugType=None")
         run("dotnet", "build", "dotnet/Copyblock.Collective", "-c", "Release", "-p:DebugType=None")
         run("dotnet", "build", "dotnet/Copyblock.Host", "-c", "Release", "-o", "dotnet/Copyblock.Host/obj/portable",
             "-p:DebugType=None", "-p:UseAppHost=false")
-        run(shutil.which("npm.cmd" if os.name=="nt" else "npm") or "npm", "pack", "./react", "--ignore-scripts", "--offline", "--pack-destination", "dist")
+        with TemporaryDirectory(dir=dist) as stage:
+            for source in [*react_files, "LICENSE.md"]:
+                shutil.copyfile(source, Path(stage) / Path(source).name)
+            run(shutil.which("npm.cmd" if os.name=="nt" else "npm") or "npm", "pack", str(Path(stage).resolve()),
+                "--ignore-scripts", "--offline", "--pack-destination", "dist")
     binaries = "Copyblock.Host.dll Copyblock.Host.deps.json Copyblock.Host.runtimeconfig.json Copyblock.Host.staticwebassets.endpoints.json Copyblock.Captcha.dll Copyblock.AspNetCore.dll"
-    archive(host, [("dotnet/Copyblock.Host/obj/portable/"+item,item) for item in binaries.split()] + [("host.md","README.md")])
+    archive(host, [("dotnet/Copyblock.Host/obj/portable/"+item,item) for item in binaries.split()] +
+            [("host.md","README.md"), ("LICENSE.md","LICENSE.md")])
     wp_files = files("wordpress/copyblock", "copyblock.php settings.php settings.css uninstall.php")
     archive(wp, [(p,p.removeprefix("wordpress/")) for p in wp_files]+[("wordpress/README.md","copyblock/README.md")])
     rs_files = files("rust", "Cargo.toml README.md examples/portfolio.rs src/lib.rs")
-    archive(rust, [(p,p.replace("rust/","copyblock-axum/")) for p in rs_files])
+    with TemporaryDirectory(dir=dist) as stage:
+        manifest = Path(stage) / "Cargo.toml"
+        manifest.write_text(Path("rust/Cargo.toml").read_text(encoding="utf8").replace('"../LICENSE.md"', '"LICENSE.md"'), encoding="utf8")
+        archive(rust, [(manifest if p == "rust/Cargo.toml" else p, p.replace("rust/","copyblock-axum/")) for p in rs_files]
+                + [("LICENSE.md", "copyblock-axum/LICENSE.md")])
     adapter_files = []
     for name, source in adapters.items():
         paths = [f"{name}/{source}", f"{name}/README.md"]
         archive(archives[name], [(path, "copyblock-"+path) for path in paths] +
-                [(f"{name}/install.json", f"copyblock-{name}/install.json"),
+                [("LICENSE.md", f"copyblock-{name}/LICENSE.md"), (f"{name}/install.json", f"copyblock-{name}/install.json"),
                  *[(ref,ref) for ref in ["host.md","operations.md","collective.md","agent/recipe.schema.json"]]])
         adapter_files.extend(paths)
     hashes = [hashlib.sha256((dist / f).read_bytes()).hexdigest()+"  "+f for f in packages]
@@ -389,7 +411,7 @@ def package():
     sources = [
         "docs/README.md", "agent/entry.md", "agent/start.md", "agent/release.json", "agent/recipe.schema.json", *recipes, *adapter_files, "dist/install.md", "dist/install.json",
         "INSTALL.md", "QUICKSTART.md", "agent/detect.py", "agent/setup.html", "dist/install.html", "dist/"+agent_kit,
-        ".gitignore", "build.py", "README.md", "protocol.md", "operations.md", "host.md", "wordpress/README.md",
+        ".gitignore", "build.py", "LICENSE.md", "README.md", "protocol.md", "operations.md", "host.md", "wordpress/README.md",
         "dotnet/README.md", "dotnet/Directory.Build.props",
         *files("dotnet/Copyblock.Captcha","Copyblock.Captcha.csproj CheckPage.cs Puzzle.cs SymbolChallenge.cs README.md"),
         *files("dotnet/Showcase","Showcase.csproj Program.cs"),
@@ -398,13 +420,13 @@ def package():
         *files("dotnet/Copyblock.AspNetCore","Copyblock.AspNetCore.csproj BrowserAdmission.cs CopyblockExtensions.cs VisitorGate.cs DetectionResponse.cs DecoyTemplates.cs CollectiveUpdates.cs"),
         *files("dotnet/Copyblock.Host","Copyblock.Host.csproj Program.cs"),
         *files("dotnet/Sample","Sample.csproj Program.cs"),
-        *files("react","README.md index.js index.d.ts package.json"), *wp_files, *rs_files,
+        *react_files, *wp_files, *rs_files,
         *files("docs","guide.css guide.js mark.svg readme.html"),
         *files("docs/fonts","dm-serif-display-400-normal.woff2 dm-serif-display-400-italic.woff2 dm-serif-display-LICENSE.txt manrope-LICENSE.txt manrope-wght-normal.woff2"),
         *[f"docs/{name}.html" for name in pages],
         *["dist/"+filename for filename in [*packages,"SHA256SUMS.txt"]],
     ]
-    archive(bundle, [(p,"copyblock/"+p) for p in sources])
+    archive(bundle, [(p,"copyblock/"+p) for p in sources] + [("LICENSE.md", "copyblock/react/LICENSE.md")])
     print((dist / bundle).resolve())
 
 docs()

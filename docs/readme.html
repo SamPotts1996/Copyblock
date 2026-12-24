@@ -24,7 +24,12 @@
   <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.4">Downloads</a> ·
   <a href="#try-the-demo">Try the demo</a> ·
   <a href="index.html">All docs</a>
+· <a href="../LICENSE.md">Community Licence</a>
 </p>
+<p><strong>If showing your work costs you the next job, eventually you stop showing it.</strong></p>
+<p>A developer takes down a live demo. A designer puts a portfolio behind a password. The next person trying to learn how it was done finds a sign-in screen.</p>
+<p>We want a web where people can still learn from each other. That’s why Copyblock lives on GitHub. You can read the code, adapt it for your site and use an AI assistant to install it. <strong>The person who made the work should decide who gets to collect it and train on it.</strong></p>
+<h2 id="how-it-works">How it works</h2>
 <p>Pick a page and the files it uses. In Enforce mode, visitors solve a short puzzle and known crawlers get <strong>403 Forbidden</strong> by default.</p>
 <p>Choose from <a href="collective.html">eight puzzles and five standard decoy pages</a>. You can also give AI assistants an approved introduction to your brand while serving a decoy on deeper protected pages.</p>
 <h2 id="choose-your-stack">Choose your stack</h2>
@@ -78,7 +83,8 @@
 <p><strong>Hosting.</strong> ASP.NET Core runs the check in your app. The six other integrations call <a href="host.html">Copyblock Host</a> on the same server, which requires the ASP.NET Core 10 runtime. Static hosting alone cannot run Copyblock.</p>
 <p><a href="https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-preview-0.1.0-preview.4.zip">Download the full preview</a> for the packages, offline installer and interactive guides. Extract it, then open <code>docs/index.html</code> to try the puzzles and decoys. The GitHub source checkout contains the build scripts. <a href="quickstart.html#build-from-source">Build from source</a>.</p>
 <h2 id="install-with-ai">Install with AI</h2>
-<p>Paste this into a coding agent with access to your website project.</p>
+<p>Use a local assistant or a hosted agent whose terms and settings prevent training on the material you share and reuse for other customers. <a href="../LICENSE.md">Check the licence</a> before sharing the kit.</p>
+<p>Paste this into your agent with your website project open.</p>
 <pre><code class="language-text">Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md
 </code></pre>
 <p>Your agent picks the matching integration and starts in <strong>Observe</strong>. You can see what would be blocked before you turn on the CAPTCHA. The agent leaves deployment to you.</p>
@@ -96,4 +102,13 @@
 <li><strong>Choose whether to get updates.</strong> The <a href="collective.html">Copyblock Collective</a> is off by default. Its planned rule updates require no visitor reports or website code.</li>
 </ul>
 <p><strong>Developer preview.</strong> Try your integration on staging before enabling enforcement on a live site.</p>
+<h2 id="community-licence">Community Licence</h2>
+<p>Copyblock is <strong>source-available</strong> under the <a href="../LICENSE.md">Copyblock Community Licence v1.0</a>. Eligible site owners and developers can use and modify it for free, including for paying clients.</p>
+<ul>
+<li><strong>Model training.</strong> We grant no permission to train models on Copyblock or turn it into training data.</li>
+<li><strong>Excluded organisations.</strong> OpenAI, Anthropic, Alphabet (including Google and DeepMind), Meta (including Facebook and Instagram) and their controlled entities receive no licence for their own use. This covers contractors acting for them too.</li>
+<li><strong>Your tools.</strong> You can still use those providers for hosting or coding assistance solely on your behalf under sections 2–4.</li>
+<li><strong>Redistribution.</strong> Repackaging Copyblock for others, selling it as a standalone service or running a public Collective needs separate permission.</li>
+</ul>
+<p>The terms also cover the first-party materials in <strong>v0.1.0-preview.4</strong> going forward, even if your download predates this file. The WordPress plugin is excluded from this grant. The separate Host is covered. Third-party licences, statutory rights and independent permissions under <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub’s terms</a> still apply.</p>
 </article></main></body></html>

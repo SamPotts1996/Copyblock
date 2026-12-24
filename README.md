@@ -8,7 +8,16 @@
   <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.4">Downloads</a> ·
   <a href="#try-the-demo">Try the demo</a> ·
   <a href="docs/README.md">All docs</a>
+· <a href="LICENSE.md">Community Licence</a>
 </p>
+
+**If showing your work costs you the next job, eventually you stop showing it.**
+
+A developer takes down a live demo. A designer puts a portfolio behind a password. The next person trying to learn how it was done finds a sign-in screen.
+
+We want a web where people can still learn from each other. That’s why Copyblock lives on GitHub. You can read the code, adapt it for your site and use an AI assistant to install it. **The person who made the work should decide who gets to collect it and train on it.**
+
+## How it works
 
 Pick a page and the files it uses. In Enforce mode, visitors solve a short puzzle and known crawlers get **403 Forbidden** by default.
 
@@ -34,7 +43,9 @@ Pick the server that delivers your pages. Each guide covers setup, what visitors
 
 ## Install with AI
 
-Paste this into a coding agent with access to your website project.
+Use a local assistant or a hosted agent whose terms and settings prevent training on the material you share and reuse for other customers. [Check the licence](LICENSE.md) before sharing the kit.
+
+Paste this into your agent with your website project open.
 
 ```text
 Install Copyblock on this website using https://raw.githubusercontent.com/SamPotts1996/Copyblock/v0.1.0-preview.4/agent/start.md
@@ -63,3 +74,14 @@ Open [the portfolio](https://localhost:7291/portfolio) and match the symbol to s
 - **Choose whether to get updates.** The [Copyblock Collective](collective.md) is off by default. Its planned rule updates require no visitor reports or website code.
 
 **Developer preview.** Try your integration on staging before enabling enforcement on a live site.
+
+## Community Licence
+
+Copyblock is **source-available** under the [Copyblock Community Licence v1.0](LICENSE.md). Eligible site owners and developers can use and modify it for free, including for paying clients.
+
+- **Model training.** We grant no permission to train models on Copyblock or turn it into training data.
+- **Excluded organisations.** OpenAI, Anthropic, Alphabet (including Google and DeepMind), Meta (including Facebook and Instagram) and their controlled entities receive no licence for their own use. This covers contractors acting for them too.
+- **Your tools.** You can still use those providers for hosting or coding assistance solely on your behalf under sections 2–4.
+- **Redistribution.** Repackaging Copyblock for others, selling it as a standalone service or running a public Collective needs separate permission.
+
+The terms also cover the first-party materials in **v0.1.0-preview.4** going forward, even if your download predates this file. The WordPress plugin is excluded from this grant. The separate Host is covered. Third-party licences, statutory rights and independent permissions under [GitHub’s terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) still apply.

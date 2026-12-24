@@ -4,6 +4,8 @@
 
 Copyblock checks requests before your server sends a page or file. Choose a visitor puzzle, decide what known crawlers receive and select the routes those choices apply to.
 
+Read [why we built Copyblock](../README.md) and the [Community Licence](../LICENSE.md). Check the organisation exclusions before installing. For hosted coding assistants, use terms and settings that prevent training on submitted materials and reuse for other customers.
+
 ## Install with an agent
 
 Attach the [AI kit](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-ai-0.1.0-preview.4.zip) to a coding agent with your website project open. Copy this instruction.

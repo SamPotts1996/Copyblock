@@ -1,5 +1,7 @@
 # Copyblock Collective publisher
 
+The [Community Licence](../../LICENSE.md) allows private testing for authorised sites. Operating a public Collective update service requires separate written permission.
+
 This operator preview distributes a single signed list of reviewed crawler names. Site owners can run the local product independently. The publisher is **off by default**. It accepts no reports, CAPTCHA responses or training data. There is no remote administration endpoint.
 
 The proposed official service uses one operator-managed origin. Copies of the source can run independently. A client identifies the official release by the public key it trusts. Keep the release key under separate control from the machine serving updates. A public download can be copied by anyone who obtains it.

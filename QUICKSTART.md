@@ -1,5 +1,7 @@
 # Install Copyblock
 
+Check the [Community Licence](LICENSE.md) for eligibility. Use a local assistant or a hosted agent with terms and settings that prevent training on your submission and reuse for other customers.
+
 Open your website project in a coding agent. Use the [full preview bundle](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.4/copyblock-preview-0.1.0-preview.4.zip) for the offline installer or give the agent the GitHub URL below.
 
 ## Use a coding agent

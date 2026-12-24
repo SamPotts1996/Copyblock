@@ -2,6 +2,8 @@
 
 Choose which WordPress pages show a visitor puzzle before the theme loads. Activating the plugin leaves every page unchanged until you select one.
 
+The [Copyblock Community Licence](https://github.com/SamPotts1996/Copyblock/blob/main/LICENSE.md) covers the separate Host. It grants no licence for the WordPress plugin itself.
+
 ## Can my host run it?
 
 **Your host must let you run a background service.** A managed plan that only allows PHP plugins cannot run this preview.

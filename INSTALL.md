@@ -2,6 +2,8 @@
 
 Prepare a local, reviewable change to one existing website. Start in **Observe**. The default response for later enforcement is **403**. Do not publish, commit, deploy, enable enforcement or change production settings.
 
+Follow the [Community Licence](LICENSE.md), including the organisation exclusions. Keep the licence and attribution notices with copied files. Use a hosted assistant only under terms and settings that prevent training on the supplied materials and reuse for other customers. Never accept terms on someone else’s behalf.
+
 ## 1. Open the kit
 
 Use the supplied Copyblock AI kit or the extracted `copyblock-ai/` folder. If you arrived through the web installer, use only the version and archive it specifies. Verify its SHA-256 before extraction. Reject a mismatched archive, absolute paths, parent traversal and links. Extract to a fresh private directory outside the public web tree.

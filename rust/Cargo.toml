@@ -3,6 +3,7 @@ name = "copyblock-axum"
 version = "0.1.0-preview.4"
 edition = "2021"
 description = "Visitor checks for selected Axum routes via a local Copyblock service"
+license-file = "../LICENSE.md"
 publish = false
 
 [dependencies]
