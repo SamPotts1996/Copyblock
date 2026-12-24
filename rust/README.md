@@ -5,10 +5,12 @@ Protect selected pages and files in a Rust app. Axum asks a local Copyblock serv
 ## Requirements
 
 - Stable Rust via [rustup](https://rust-lang.org/tools/install/), Axum 0.8 and Tokio. On Windows, install the C++ build tools when prompted and reopen your terminal.
-- ASP.NET Core 10 Runtime for the packaged host, or the .NET 10 SDK to run the host from source.
+- The [Linux Host](../linux/README.md) with its bundled runtime, the portable ZIP with ASP.NET Core 10 Runtime, or the .NET 10 SDK to run the host from source.
 - One host per site. Both processes must share the same private loopback address, `127.0.0.1:7319`.
 
 ## 1. Start Copyblock Host
+
+For Linux archives, follow the [Linux startup instructions](../linux/README.md), give the Rust app the same private `COPYBLOCK_KEY` and continue to step 2.
 
 Give both processes the same private `COPYBLOCK_KEY` through your secret manager. Use 32 random bytes encoded as 64 hexadecimal characters. Use a different key for each site.
 

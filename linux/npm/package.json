@@ -1,0 +1,19 @@
+{
+  "name": "@copyblock/linux-host",
+  "version": "0.1.0-preview.5",
+  "description": "Download and verify the self-contained Copyblock Host for Linux",
+  "author": "Sam Potts",
+  "homepage": "https://github.com/SamPotts1996/Copyblock/tree/main/linux",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SamPotts1996/Copyblock.git",
+    "directory": "linux/npm"
+  },
+  "bugs": "https://github.com/SamPotts1996/Copyblock/issues",
+  "publishConfig": { "access": "public", "tag": "preview" },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "copyblock-linux": "./copyblock-linux.js" },
+  "files": ["copyblock-linux.js", "SHA256SUMS.txt", "README.md", "LICENSE.md"]
+}

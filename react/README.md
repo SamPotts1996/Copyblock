@@ -14,6 +14,10 @@ Use this adapter on the server. The local [Copyblock Host](https://github.com/Sa
 
 ## 1. Start the local service
 
+For the [self-contained Linux Host](../linux/README.md), follow the Linux guide, give Node the same private `COPYBLOCK_KEY` and continue to step 2. Keep the key out of the client build and all `VITE_*` variables.
+
+For the portable ZIP, follow these steps.
+
 1. Install the ASP.NET Core 10 Runtime and extract `dist/copyblock-host-0.1.0-preview.5.zip`.
 2. Set the same `COPYBLOCK_KEY` in Node and Copyblock Host through your secret manager. Use 64 random hexadecimal characters. Keep it out of the client build and all `VITE_*` variables.
 3. From the extracted host folder, start in **Observe**. The page loads while Copyblock logs its decisions.
@@ -24,7 +28,13 @@ dotnet Copyblock.Host.dll --mode Observe
 
 ## 2. Protect the page and API
 
-Copy `dist/copyblock-react-0.1.0-preview.5.tgz` from the preview into your project root. Run this from that folder.
+In your Node project, install the adapter and Express 5 directly from the versioned release.
+
+```sh
+npm install express@5 https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-react-0.1.0-preview.5.tgz
+```
+
+If you already downloaded the preview, you can instead copy `dist/copyblock-react-0.1.0-preview.5.tgz` to your project root and run the following.
 
 ```sh
 npm install express@5 ./copyblock-react-0.1.0-preview.5.tgz

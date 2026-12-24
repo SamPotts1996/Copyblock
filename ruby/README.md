@@ -6,13 +6,13 @@ Put Copyblock in front of Rails, Sinatra or another Rack app. A single middlewar
 
 - Ruby 3.2+ with Rack 3 and the standard JSON, URI, Timeout and Net::HTTP libraries
 - One HTTPS origin serving the app at the domain root
-- The ASP.NET Core 10 Runtime and [Copyblock Host](../host.md) in the same network namespace as Ruby
+- [Copyblock Host](../host.md) in the same network namespace as Ruby. Only the portable ZIP needs a separate ASP.NET Core 10 runtime.
 
 ## Start in Observe
 
 1. Extract `dist/copyblock-ruby-0.1.0-preview.5.zip`. Copy `copyblock-ruby/copyblock.rb` into `lib/copyblock.rb` in your application, outside its public folder.
-2. Extract `dist/copyblock-host-0.1.0-preview.5.zip` into a private directory. Set the same random 64-character hexadecimal `COPYBLOCK_KEY` in the Ruby and Host environments through your secret manager.
-3. In the Host directory, run the following command.
+2. Follow the [Linux Host guide](../linux/README.md) or extract `dist/copyblock-host-0.1.0-preview.5.zip` into a private directory. Give Ruby and the Host the same private `COPYBLOCK_KEY`.
+3. For the portable ZIP, run the following command in the Host directory.
 
 ```sh
 dotnet Copyblock.Host.dll --mode Observe

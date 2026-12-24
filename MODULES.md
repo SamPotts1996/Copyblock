@@ -4,13 +4,14 @@ Choose the row that matches where your website handles a request. All seven inte
 
 | What you want to do | Start with | What it uses |
 | --- | --- | --- |
+| Run the Host on Linux | [Direct downloads](linux/README.md) or [npm helper](linux/npm/README.md) | x64 and ARM64 for glibc or musl, with optional systemd setup |
 | Add a puzzle to your own server flow | [Copyblock.Captcha](dotnet/Copyblock.Captcha/README.md) | Standalone .NET 10 library with eight puzzles |
 | Build a custom server adapter | [Copyblock.Engine](dotnet/Copyblock.Engine/README.md) | Captcha, request classification, reading sessions, branding and decoys |
 | Protect a Blazor or ASP.NET Core site | [Copyblock.AspNetCore](dotnet/README.md) | Engine in the web process |
 | Protect a React site served by Express | [@copyblock/react](react/README.md) | Express middleware and the local [Host](host.md) |
 | Use a different web server | [Python](python/README.md), [Go](go/README.md), [Ruby](ruby/README.md), [Rust](rust/README.md) or [WordPress](wordpress/README.md) | The same Host over the local [protocol](protocol.md) |
 
-The Host runs the engine on the same machine as your web server. It requires the ASP.NET Core 10 runtime. The optional [Collective publisher](dotnet/Copyblock.Collective/README.md) is separate from all installations. The [Community Licence](LICENSE.md) excludes the WordPress plugin itself.
+The Host runs the engine on the same machine as your web server. The [Linux builds](linux/README.md) include the ASP.NET Core 10 runtime. The portable ZIP uses a separately installed runtime. The optional [Collective publisher](dotnet/Copyblock.Collective/README.md) is separate from all installations. The [Community Licence](LICENSE.md) excludes the WordPress plugin itself.
 
 ## Build locally
 

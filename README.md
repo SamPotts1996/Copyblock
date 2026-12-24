@@ -3,9 +3,11 @@
 <p align="center"><strong>Block known AI crawlers before your server sends them your work.</strong></p>
 
 <p align="center">
+  <strong><a href="#linux-downloads">Linux downloads</a></strong> ·
+  <strong><a href="#npm">npm</a></strong> ·
   <a href="#choose-your-stack">Find your stack</a> ·
   <a href="#install-with-ai">Install with AI</a> ·
-  <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.5">Downloads</a> ·
+  <a href="https://github.com/SamPotts1996/Copyblock/releases/tag/v0.1.0-preview.5">All downloads</a> ·
   <a href="#try-the-demo">Try the demo</a> ·
   <a href="docs/README.md">All docs</a>
 · <a href="LICENSE.md">Community Licence</a>
@@ -16,6 +18,33 @@
 A developer takes down a live demo. A designer puts a portfolio behind a password. The next person trying to learn how it was done finds a sign-in screen.
 
 We want a web where people can still learn from each other. That’s why Copyblock lives on GitHub. You can read the code, adapt it for your site and use an AI assistant to install it. **The person who made the work should decide who gets to collect it and train on it.**
+
+## Linux downloads
+
+**Copyblock Host · Preview 5** runs alongside your web server. Each download includes the .NET runtime, the protection engine and an optional systemd installer.
+
+| Linux distribution | Intel or AMD 64-bit | ARM64 |
+| --- | --- | --- |
+| Ubuntu, Debian, Fedora and other glibc systems | [Download x64](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-host-0.1.0-preview.5-linux-x64.tar.gz) | [Download ARM64](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-host-0.1.0-preview.5-linux-arm64.tar.gz) |
+| Alpine and other musl systems | [Download musl x64](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-host-0.1.0-preview.5-linux-musl-x64.tar.gz) | [Download musl ARM64](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-host-0.1.0-preview.5-linux-musl-arm64.tar.gz) |
+
+[Linux setup guide](linux/README.md) · [SHA-256 checksums](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/SHA256SUMS-linux.txt) · [Choose your website adapter](#choose-your-stack)
+
+Run `uname -m` on the server. Choose x64 for `x86_64` or ARM64 for `aarch64`. With Node.js 22+, [let npm choose the build](#npm).
+
+## npm
+
+**Download the Linux Host.** Run this on the server in a private folder outside your website. The [npm helper](linux/npm/README.md) detects the processor and Linux variant, verifies the archive and leaves it ready for [installation](linux/README.md).
+
+```sh
+npm exec --package=https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-linux-host-0.1.0-preview.5.tgz -- copyblock-linux download
+```
+
+**Add Copyblock to Express 5.** Run this in your Node project, then follow the [Express and React guide](react/README.md) to connect a page to the Host. Both commands use versioned packages from GitHub Releases.
+
+```sh
+npm install express@5 https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-react-0.1.0-preview.5.tgz
+```
 
 ## How it works
 
@@ -32,14 +61,14 @@ Pick the server that delivers your pages. Each guide covers setup, what visitors
 | Server | Jump to a guide | Agent recipe |
 | --- | --- | --- |
 | **.NET** | [ASP.NET Core and Blazor](dotnet/README.md) | [JSON](dotnet/install.json) |
-| **Node.js** | [Express and React](react/README.md) | [JSON](react/install.json) |
+| **Node.js** | [Express and React](react/README.md) · [npm](#npm) | [JSON](react/install.json) |
 | **PHP** | [WordPress plugin](wordpress/README.md) | [JSON](wordpress/install.json) |
 | **Python** | [Flask](python/README.md#flask) · [Django](python/README.md#django) · [FastAPI](python/README.md#fastapi) · [Starlette](python/README.md#starlette) | [JSON](python/install.json) |
 | **Go** | [net/http](go/README.md#nethttp) · [chi](go/README.md#chi) | [JSON](go/install.json) |
 | **Ruby** | [Rails](ruby/README.md#rails) · [Sinatra](ruby/README.md#sinatra) · [Rack](ruby/README.md) | [JSON](ruby/install.json) |
 | **Rust** | [Axum](rust/README.md) | [JSON](rust/install.json) |
 
-**Hosting.** ASP.NET Core runs the check in your app. The six other integrations call [Copyblock Host](host.md) on the same server, which requires the ASP.NET Core 10 runtime. Static hosting alone cannot run Copyblock.
+ASP.NET Core runs the check in your app. The six other integrations call [Copyblock Host](host.md) on the same server. Static hosting alone cannot run Copyblock.
 
 [Download the full preview](https://github.com/SamPotts1996/Copyblock/releases/download/v0.1.0-preview.5/copyblock-preview-0.1.0-preview.5.zip) for the packages, offline installer and interactive guides. Extract it, then open `docs/index.html` to try the puzzles and decoys. The GitHub source checkout contains the build scripts. [Build from source](QUICKSTART.md#build-from-source).
 

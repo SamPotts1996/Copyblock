@@ -15,11 +15,13 @@ The [Copyblock Community Licence](https://github.com/SamPotts1996/Copyblock/blob
 
 ## 1. Start the local service
 
-Back up your staging site. Generate a random 64-character hexadecimal `COPYBLOCK_KEY` with a secure generator such as `openssl rand -hex 32`. Give PHP and Copyblock Host the same key through their environment.
+Back up your staging site. For the [Linux Host](../linux/README.md), use the Linux guide to start the service and change modes. Give PHP the same private `COPYBLOCK_KEY` as the Host. The systemd installer generates this key for you.
+
+For the portable ZIP, generate a random 64-character hexadecimal `COPYBLOCK_KEY` with a secure generator such as `openssl rand -hex 32`. Give PHP and Copyblock Host the same key through their environment.
 
 If PHP cannot read the environment, define `COPYBLOCK_KEY` in `wp-config.php` before WordPress loads. Keep the key out of source control, web pages and logs.
 
-Install ASP.NET Core Runtime 10 and extract `dist/copyblock-host-0.1.0-preview.5.zip`. Run this from the extracted host folder.
+For the portable ZIP, install ASP.NET Core Runtime 10 and extract `dist/copyblock-host-0.1.0-preview.5.zip`. Run this from the extracted host folder.
 
 ```sh
 dotnet Copyblock.Host.dll --mode Observe
@@ -46,7 +48,7 @@ Sign out. In **Observe**, both the selected page and a public page should load n
 
 Choose [visitor puzzles and crawler responses](../collective.md) in the Copyblock Host environment. Defaults are symbol matching and HTTP 403. To show an approved brand introduction, select its published WordPress page and each deeper protected page in Settings. Use the exact landing permalink path for `COPYBLOCK_BRAND_PATH` and give the Host access to the approved HTML file outside the web root.
 
-Restart the local service with `dotnet Copyblock.Host.dll --mode Enforce`. In a fresh session, solve the puzzle to return to your selected page. The contact page should still open directly. Try a phone, a keyboard and a second fresh browser before using this preview in production.
+Restart the local service in **Enforce** using the [Linux guide](../linux/README.md) or `dotnet Copyblock.Host.dll --mode Enforce` for the portable ZIP. In a fresh session, solve the puzzle to return to your selected page. The contact page should still open directly. Try a phone, a keyboard and a second fresh browser before using this preview in production.
 
 - The selection follows the WordPress page ID. Review cache exclusions after a slug change.
 - Selected pages accept GET and HEAD. Other methods return 405. The form uses its own POST route.

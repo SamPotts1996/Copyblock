@@ -1,6 +1,6 @@
 # Copyblock documentation
 
-[Start with a coding agent](../QUICKSTART.md) · [Try the demo](../README.md#try-the-demo) · [Choose a framework](#install-by-hand)
+[Linux downloads](../linux/README.md) · [npm](../README.md#npm) · [Start with a coding agent](../QUICKSTART.md) · [Try the demo](../README.md#try-the-demo) · [Choose a framework](#install-by-hand)
 
 Copyblock checks requests before your server sends a page or file. Choose a visitor puzzle, decide what known crawlers receive and select the routes those choices apply to.
 
@@ -36,7 +36,7 @@ The agent should identify your server, choose the matching instructions and prep
 | Ruby | [Rack](../ruby/README.md) · [Rails](../ruby/README.md#rails) · [Sinatra](../ruby/README.md#sinatra) | [ruby/install.json](../ruby/install.json) |
 | Rust with Axum | [Wrap existing handlers](../rust/README.md) | [rust/install.json](../rust/install.json) |
 
-ASP.NET Core runs both components inside the app. Every other integration needs [Copyblock Host](../host.md) on the same server. A static site alone can’t make server-side decisions.
+ASP.NET Core runs both components inside the app. Every other integration needs [Copyblock Host](../host.md) on the same server. On Linux, [choose a build and start the service](../linux/README.md). A static site alone can’t make server-side decisions.
 
 ## What changes for visitors?
 

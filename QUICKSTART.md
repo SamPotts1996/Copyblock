@@ -57,6 +57,8 @@ Test on staging before you switch to Enforce. Check a phone, a direct file link 
 
 ## Build from source
 
+For the [Linux Host](linux/README.md) alone, run `python3 build.py --linux` with Python 3.10+ and the .NET 10 SDK. The four archives and checksums go to `dist/linux/<version>/`.
+
 You need the .NET 10 SDK, Node 22+ with npm and Python 3.10+. Run these commands from the folder containing `build.py` in your development environment.
 
 ```sh

@@ -1,0 +1,4 @@
+40d66b14350e5a94b80ecbadff719642e2641e9375cd342b5086556348601229  copyblock-host-0.1.0-preview.5-linux-x64.tar.gz
+4c5ab70b248bb61be20236035535d49eaa66f6b51ab178ee3d56915f7c840c59  copyblock-host-0.1.0-preview.5-linux-arm64.tar.gz
+215eb35ab74015fd1e4d84e8e030b2de4e0a98867c586e1f9adf3cb9749cee4b  copyblock-host-0.1.0-preview.5-linux-musl-x64.tar.gz
+e18d2259612aced6464c683aa4ba352930d8a42458f70154096ac8add868ce00  copyblock-host-0.1.0-preview.5-linux-musl-arm64.tar.gz

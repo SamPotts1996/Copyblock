@@ -1,6 +1,8 @@
 # Run Copyblock Host
 
-Use this service for React on Express, WordPress and Rust with Axum. ASP.NET Core applications run the same code in their process. Your web application sends a small request to a local process before delivering the selected content. Visitors connect only to your website.
+Use this service for Express, WordPress, Python, Go, Ruby and Rust. ASP.NET Core applications run the same code in their process. Your web application sends a small request to a local process before delivering the selected content. Visitors connect only to your website.
+
+**Linux users** can follow the [Linux Host guide](linux/README.md) for self-contained x64 and ARM64 builds, Alpine and optional systemd setup. Those archives include the runtime. The commands below cover the portable ZIP and development builds.
 
 ## Check your hosting
 

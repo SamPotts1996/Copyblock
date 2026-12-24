@@ -56,6 +56,7 @@ pages = {
     "rust": ("Rust", "rust/README.md", "Rust with <em>Axum.</em>", [(rust, "Crate source"), (host, "Host")]),
     "captcha": ("Visitor puzzles", "dotnet/Copyblock.Captcha/README.md", "Eight CAPTCHA <em>puzzles.</em>", [(captcha, "CAPTCHA")]),
     "host": ("Local service", "host.md", "Copyblock <em>Host.</em>", [(host, "Host ZIP")]),
+    "linux": ("Linux Host", "linux/README.md", "Copyblock on <em>Linux.</em>", []),
     "collective": ("The Collective", "collective.md", "Copyblock <em>Collective.</em>", []),
     "operations": ("Rollout & recovery", "operations.md", "Roll out the <em>check.</em>", []),
     "protocol": ("Adapter interface", "protocol.md", "Adapter <em>interface.</em>", []),
@@ -73,6 +74,7 @@ drawings = {
     "wordpress": '<circle cx="12" cy="12" r="10"/><path d="m4 8 5 12 3-9m-2-3 5 12 4-12M3 8h4m2 0h4"/>',
     "rust": '<path d="m12 1 2 2 3-.5 1.5 3 3 1.5-.5 3 2 2-2 2 .5 3-3 1.5-1.5 3-3-.5-2 2-2-2-3 .5-1.5-3-3-1.5.5-3-2-2 2-2-.5-3 3-1.5 1.5-3 3 .5zM9 16V8h4a2.4 2.4 0 0 1 0 5H9m4 0 3 3"/>',
     "host": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 7.5h4M6 17.5h4"/>',
+    "linux": '<path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/>',
     "operations": '<path d="M5 8a8 8 0 1 1 0 8M4 4v6h6M12 8v5l3 2"/>',
     "protocol": '<path d="M2 7h19l-4-4M22 17H3l4 4"/>',
     "agents": '<rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 6V2m-4 9v2m8-2v2m-6 3h4M1 11v4m22-4v4"/>',
@@ -303,6 +305,7 @@ def files(folder, names):
     return [f"{folder}/{name}" for name in names.split()]
 
 react_files = files("react", "README.md index.js index.d.ts package.json lib/host.js lib/request.js lib/response.js")
+linux_npm_files = files("linux/npm", "README.md package.json copyblock-linux.js SHA256SUMS.txt")
 wp_files = files("wordpress/copyblock", "copyblock.php settings.php settings.css uninstall.php")
 rs_files = files("rust", "Cargo.toml README.md examples/portfolio.rs src/lib.rs")
 
@@ -311,6 +314,8 @@ rs_files = files("rust", "Cargo.toml README.md examples/portfolio.rs src/lib.rs"
 sources = [
     ".gitignore", "build.py", "LICENSE.md", "README.md", "MODULES.md", "SECURITY.md", "INSTALL.md", "QUICKSTART.md",
     "protocol.md", "operations.md", "host.md", "collective.md",
+    *files("linux", ".gitattributes README.md package_host.py install-systemd.sh copyblock-host.service"),
+    *linux_npm_files,
     *files("agent", "entry.md recipe.schema.json detect.py setup.html"),
     *files("docs", "README.md guide.css guide.js mark.svg"),
     *files("docs/fonts", "dm-serif-display-400-normal.woff2 dm-serif-display-400-italic.woff2 dm-serif-display-LICENSE.txt manrope-LICENSE.txt manrope-wght-normal.woff2"),
@@ -377,7 +382,7 @@ def install_files(zipped):
 
 def ai_setup():
     """Keep the setup page independent of the source tree by embedding the pinned archive."""
-    entries = ["LICENSE.md", "SECURITY.md", "INSTALL.md", "agent/detect.py", "agent/recipe.schema.json", *recipes, "host.md", "operations.md",
+    entries = ["LICENSE.md", "SECURITY.md", "INSTALL.md", "agent/detect.py", "agent/recipe.schema.json", *recipes, "host.md", "linux/README.md", "linux/npm/README.md", "operations.md",
                *[f"{name}/README.md" for name in frameworks], "collective.md",
                "dist/SHA256SUMS.txt", *["dist/"+name for name in packages]]
     archive(agent_kit, [(name, "copyblock-ai/"+name) for name in entries])
@@ -422,17 +427,45 @@ def check_package_contents():
             if (manifest.findtext(".//{*}id") != name or manifest.findtext(".//{*}version") != version
                     or deps != ([(dependency, version)] if dependency else [])):
                 raise ValueError(f"Unexpected package identity or dependencies in {filename}.")
-    with tarfile.open(dist / react, "r:gz") as package:
-        expected = {"package/" + path.removeprefix("react/"): Path(path)
-                    for path in [*react_files, "react/LICENSE.md"]}
+    check_npm(dist / react, "@copyblock/react", {
+        "package/" + path.removeprefix("react/"): Path(path) for path in [*react_files, "react/LICENSE.md"]
+    })
+
+def check_npm(archive_file, name, expected):
+    with tarfile.open(archive_file, "r:gz") as package:
         if len(package.getmembers()) != len(expected) or set(package.getnames()) != set(expected):
             raise ValueError("Unexpected npm package contents.")
         for member in package.getmembers():
             if not member.isfile() or package.extractfile(member).read() != expected[member.name].read_bytes():
                 raise ValueError(f"Unexpected npm module or link in {member.name}.")
         manifest = json.loads(expected["package/package.json"].read_bytes())
-        if manifest.get("name") != "@copyblock/react" or manifest.get("scripts"):
-            raise ValueError("Unexpected npm package identity or lifecycle scripts.")
+        if manifest.get("name") != name or manifest.get("version") != version or manifest.get("scripts"):
+            raise ValueError("Unexpected npm package identity, version or lifecycle scripts.")
+
+def pack_linux_npm():
+    """Package the downloader against published hashes, independent of local rebuilds."""
+    output = root / "dist/linux" / version
+    output.mkdir(parents=True, exist_ok=True)
+    filename = f"copyblock-linux-host-{version}.tgz"
+    with TemporaryDirectory(dir=output) as temporary:
+        stage = Path(temporary) / "package"
+        stage.mkdir()
+        for path in [*linux_npm_files, "LICENSE.md"]:
+            (stage / Path(path).name).write_bytes((root / path).read_bytes().replace(b"\r\n", b"\n"))
+        manifest = json.loads((stage / "package.json").read_bytes())
+        if (manifest.get("name") != "@copyblock/linux-host" or manifest.get("version") != version
+                or manifest.get("dependencies") or manifest.get("optionalDependencies") or manifest.get("scripts")):
+            raise ValueError("Expected the dependency-free Linux downloader for this release.")
+        names = {f"copyblock-host-{version}-{target}.tar.gz" for target in TARGETS}
+        lines = (stage / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
+        if (len(lines) != len(names) or {line[66:] for line in lines} != names
+                or any(not re.fullmatch("[a-f0-9]{64}  ", line[:66]) for line in lines)):
+            raise ValueError("Update linux/npm/SHA256SUMS.txt from the four published Linux archives.")
+        run(shutil.which("npm.cmd" if os.name=="nt" else "npm") or "npm", "pack", str(stage),
+            "--ignore-scripts", "--offline", "--pack-destination", temporary)
+        archive_file = Path(temporary) / filename
+        check_npm(archive_file, manifest["name"], {"package/" + p.name: p for p in stage.iterdir()})
+        print(archive_file.replace(output / filename))
 
 def pack_modules(assemble=False):
     if not assemble:
@@ -477,12 +510,23 @@ def package(assemble):
     print((dist / bundle).resolve())
 
 if __name__ == "__main__":
+    from linux.package_host import TARGETS, build_linux
+
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--linux", nargs="?", const="all", choices=("all", *TARGETS),
+                      help="Build self-contained Linux Host archives for one or all architectures.")
+    mode.add_argument("--linux-npm", action="store_true", help="Pack the Linux downloader using the pinned release checksums.")
     mode.add_argument("--packages", action="store_true", help="Build just NuGet, npm and the local Host.")
     mode.add_argument("--docs", action="store_true", help="Generate the staged guides only.")
     mode.add_argument("--assemble", action="store_true", help="Reuse staged packages and Host binaries.")
     args = parser.parse_args()
+    if args.linux_npm:
+        pack_linux_npm()
+        raise SystemExit(0)
+    if args.linux:
+        build_linux(root, version, sources, args.linux)
+        raise SystemExit(0)
     stage_inputs()
     if args.packages:
         pack_modules()

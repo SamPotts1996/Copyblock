@@ -1,0 +1,29 @@
+[Unit]
+Description=Copyblock local visitor checks
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/copyblock-host/app
+EnvironmentFile=/etc/copyblock-host/host.env
+Environment=DOTNET_EnableDiagnostics=0
+ExecStart=/opt/copyblock-host/app/Copyblock.Host --mode ${COPYBLOCK_MODE}
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
